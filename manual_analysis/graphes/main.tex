@@ -1,0 +1,80 @@
+\documentclass{article}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[english]{babel}
+
+% Set page size and margins
+% Replace `letterpaper' with `a4paper' for UK/EU standard size
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\begin{document}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{brut_force.png}
+\caption{\label{fig:brut_force}Time complexity for brute force as a function of the number of items (distribution: uniform, weights between 1 and 5, values between 1 and 20, capacity: 15, number of items between 1 and 20)}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth]{randomized.png}
+\caption{\label{fig:randomized}Time complexity for the randomized approach as a function of the number of items (distribution: uniform, weights between 1 and 15, values between 1 and 20, average over 200 tests, capacity: 15, number of items between 1 and 800 with a step of 10)}
+\end{figure}
+
+\clearpage
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth]{frac.png}
+\caption{\label{fig:frac}Time complexity of the fractional as a function of the number of items (distribution: uniform, weight between 1 and 15, values between 1 and 20, average over 100 tests, capacity: 20, number of items between 1 and 200 with a step of 10)}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth]{greedy.png}
+\caption{\label{fig:greedy}Time complexity of the greedy as a function of the number of items (distribution: uniform, weight between 1 and 30, values between 1 and 20, average over 1000 tests, capacity: 15, number of items between 1 and 200 with a step of 4)}
+\end{figure}
+
+\clearpage
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{dp_topdown_n.png}
+\caption{\label{fig:dp_topdown_n}Time complexity for Dynamic Top-Down Programming as a function of the number of items (distribution: uniform, weights between 1 and 30, values between 1 and 20, average over 200 tests, capacity: 15, number of items between 1 and 50)}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{dp_topdown_c.png}
+\caption{\label{fig:dp_topdown_c}Time complexity for Dynamic Top-Down Programming as a function of capacity (distribution: uniform, weights between 1 and 30, values between 1 and 20, average over 200 tests, capacity: between 1 and 50, number of items: 20)}
+\end{figure}
+
+\clearpage
+
+\begin{figure}
+\centering
+\includegraphics[width=0.75\linewidth]{dp_topdown_alpha.png}
+\caption{\label{fig:dp_topdown_alpha}Dynamic Programming Top-Down (mean complexity : $O(\alpha \times nC)$) : $\alpha$ as a function of capacity (distribution: uniform, weight between 1 and 200, values between 1 and 100, number of items: 100, capacity between 1 and 200, average over 10 tests)}
+\end{figure}
+
+Formula for recursion :
+$$
+F(i, W) =
+\begin{cases}
+0 & \text{si } i = n \text{ ou } W = 0 ~ (1) \\[6pt] 
+F(i+1, W) & \text{si } w_i > W ~ (2) \\[6pt]
+\max\big( F(i+1, W),\; v_i + F(i+1, W - w_i) \big) & \text{si } w_i \le W ~ (3)
+\end{cases}
+$$
+
+Interpretation : Let's represent the recursive calls as a tree: (1) a leaf, (2) a node with one branch, and (3) a node with two branches. In the worst case, we always call (3) and end with (1): we generate the largest possible tree. So $\alpha$ represents the percentage of the tree that needed to be generated to solve the problem compared to the largest possible tree. We observe that as the knapsack's capacity increases (with all other parameters fixed), $\alpha$ becomes larger. This is explained by the fact that the larger the capacity, the greater the chance of encountering case (3), because many more objects can enter the knapsack. Since $\alpha$ is a proportion, the peak that appears at the beginning of the graph is a fixed cost. Conclusion: the larger the knapsack's capacity, the larger $\alpha$ becomes, and the slower the algorithm.
+
+
+
+\end{document}

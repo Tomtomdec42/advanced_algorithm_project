@@ -1,0 +1,68 @@
+\begin{thebibliography}{10}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cormen et~al.(2009)Cormen, Leiserson, Rivest, and Stein]{knapsack}
+Cormen, T.~H., Leiserson, C.~E., Rivest, R.~L., and Stein, C.
+\newblock \emph{Introduction to Algorithms}.
+\newblock MIT Press, 3rd edition, 2009.
+\newblock ISBN 9780262033848.
+
+\bibitem[Karp(1983)]{random}
+Karp, R.~M.
+\newblock An algorithmic theory of randomization.
+\newblock In \emph{Proceedings of the 24th Annual Symposium on Foundations of Computer Science (FOCS)}, pp.\  1--9. IEEE, 1983.
+\newblock \doi{10.1109/SFCS.1983.1}.
+
+\bibitem[Kleinberg \& Éva Tardos(2005)Kleinberg and Éva Tardos]{bf}
+Kleinberg, J. and Éva Tardos.
+\newblock \emph{Algorithm Design}.
+\newblock Pearson, 2005.
+\newblock ISBN 9780321295354.
+
+\bibitem[Kolesar(1967)]{bab}
+Kolesar, P.~J.
+\newblock A branch and bound algorithm for the knapsack problem.
+\newblock \emph{Management Science}, 13\penalty0 (9):\penalty0 723--735, 1967.
+\newblock \doi{10.1287/mnsc.13.9.723}.
+
+\bibitem[Koza(1992)]{genetic}
+Koza, J.~R.
+\newblock \emph{Genetic Programming: On the Programming of Computers by Means of Natural Selection}.
+\newblock MIT Press, 1992.
+\newblock ISBN 9780262111706.
+
+\bibitem[Pisinger \& Toth(1997)Pisinger and Toth]{npHardKnapsack}
+Pisinger, D. and Toth, P.
+\newblock Knapsack problems.
+\newblock In Du, D.-Z. and Pardalos, P.~M. (eds.), \emph{Handbook of Combinatorial Optimization}, pp.\  299--428. Springer, 1997.
+\newblock \doi{10.1007/978-1-4613-0303-9_5}.
+
+\bibitem[Sahni(1975)]{dynprog}
+Sahni, S.
+\newblock Approximate algorithms for the 0/1 knapsack problem.
+\newblock \emph{Journal of the ACM}, 22\penalty0 (1):\penalty0 115--124, 1975.
+\newblock \doi{10.1145/321864.321873}.
+
+\bibitem[Schiff(2017)]{aco}
+Schiff, K.
+\newblock Ant colony optimization algorithm for the 0-1 knapsack problem.
+\newblock \emph{Technical Transactions}, 114\penalty0 (7):\penalty0 123--134, 2017.
+\newblock URL \url{https://repozytorium.biblos.pk.edu.pl/redo/resources/30706/file/suwFiles/SchiffK_AntColony.pdf}.
+
+\bibitem[Shaheen \& Sleit(2006)Shaheen and Sleit]{greedy}
+Shaheen, A. and Sleit, A.
+\newblock Comparing different approaches to solve the 0/1 knapsack problem.
+\newblock \emph{University of Jordan Technical Report}, 2006.
+\newblock URL \url{https://blogs.asarkar.com/assets/docs/algorithms/Knapsack%20-%20Shaheen+Sleit.pdf}.
+
+\bibitem[Vazirani(2001)]{fptas}
+Vazirani, V.~V.
+\newblock \emph{Approximation Algorithms}.
+\newblock Springer, 2001.
+\newblock ISBN 9783540653677.
+
+\end{thebibliography}

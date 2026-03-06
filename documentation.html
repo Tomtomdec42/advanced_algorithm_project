@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module knapsack</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">knapsack</strong></td>
+
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="ast.html">ast</a><br>
+<a href="csv.html">csv</a><br>
+<a href="gc.html">gc</a><br>
+<a href="glob.html">glob</a><br>
+<a href="math.html">math</a><br>
+</td><td class="multicolumn"><a href="matplotlib.lines.html">matplotlib.lines</a><br>
+<a href="multiprocessing.html">multiprocessing</a><br>
+<a href="numpy.html">numpy</a><br>
+<a href="os.html">os</a><br>
+<a href="pandas.html">pandas</a><br>
+</td><td class="multicolumn"><a href="matplotlib.pyplot.html">matplotlib.pyplot</a><br>
+<a href="panel.html">panel</a><br>
+<a href="random.html">random</a><br>
+<a href="seaborn.html">seaborn</a><br>
+<a href="sys.html">sys</a><br>
+</td><td class="multicolumn"><a href="threading.html">threading</a><br>
+<a href="time.html">time</a><br>
+<a href="timeit.html">timeit</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="knapsack.html#Ant">Ant</a>
+</dt><dt class="heading-text"><a href="knapsack.html#Benchmark">Benchmark</a>
+</dt><dt class="heading-text"><a href="knapsack.html#BnB_Results">BnB_Results</a>
+</dt><dt class="heading-text"><a href="knapsack.html#BnB_monte_carlo_parameter">BnB_monte_carlo_parameter</a>
+</dt><dt class="heading-text"><a href="knapsack.html#Item">Item</a>
+</dt><dt class="heading-text"><a href="knapsack.html#Limit_bruteforce">Limit_bruteforce</a>
+</dt><dt class="heading-text"><a href="knapsack.html#Node">Node</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="knapsack.html#BoundedNode">BoundedNode</a>
+</dt></dl>
+</dd>
+<dt class="heading-text"><a href="knapsack.html#Param_tests">Param_tests</a>
+</dt><dt class="heading-text"><a href="knapsack.html#Pareto">Pareto</a>
+</dt><dt class="heading-text"><a href="knapsack.html#Results">Results</a>
+</dt><dt class="heading-text"><a href="knapsack.html#Sample">Sample</a>
+</dt><dt class="heading-text"><a href="knapsack.html#Var_storage">Var_storage</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Ant">class <strong>Ant</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">#class&nbsp;used&nbsp;for&nbsp;the&nbsp;ant&nbsp;colony<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Ant-__init__"><strong>__init__</strong></a>(self)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Benchmark">class <strong>Benchmark</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor"><span class="code">&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Benchmark-__init__"><strong>__init__</strong></a>(self)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Benchmark-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Benchmark-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="BnB_Results">class <strong>BnB_Results</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#BnB_Results">BnB_Results</a>(total_value,&nbsp;items_selected:&nbsp;list[knapsack.<a href="#Item">Item</a>],&nbsp;nb_nodes_explored,&nbsp;execution_time,&nbsp;capacity_left)<br>
+&nbsp;<br>
+<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="BnB_Results-__init__"><strong>__init__</strong></a>(self, total_value, items_selected: list[knapsack.Item], nb_nodes_explored, execution_time, capacity_left)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="BnB_Results-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="BnB_Results-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="BnB_monte_carlo_parameter">class <strong>BnB_monte_carlo_parameter</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">#&nbsp;%%<br>
+#Instead&nbsp;of&nbsp;using&nbsp;global&nbsp;variables,&nbsp;we&nbsp;store&nbsp;the&nbsp;variables&nbsp;depending&nbsp;of&nbsp;this&nbsp;algorithm&nbsp;in&nbsp;a&nbsp;class,&nbsp;so&nbsp;we&nbsp;can&nbsp;access&nbsp;and&nbsp;modify&nbsp;them&nbsp;easely<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+Data and other attributes defined here:<br>
+<dl><dt><strong>nb_samples</strong> = 1000</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="BoundedNode">class <strong>BoundedNode</strong></a>(<a href="knapsack.html#Node">Node</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#BoundedNode">BoundedNode</a>(node,&nbsp;bound=0)<br>
+&nbsp;<br>
+#extended&nbsp;node&nbsp;for&nbsp;priority&nbsp;queue<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt>Method resolution order:</dt>
+<dd><a href="knapsack.html#BoundedNode">BoundedNode</a></dd>
+<dd><a href="knapsack.html#Node">Node</a></dd>
+<dd><a href="builtins.html#object">builtins.object</a></dd>
+</dl>
+<hr>
+Methods defined here:<br>
+<dl><dt><a name="BoundedNode-__init__"><strong>__init__</strong></a>(self, node, bound=0)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="BoundedNode-__lt__"><strong>__lt__</strong></a>(self, other)</dt><dd><span class="code">Return&nbsp;self&lt;value.</span></dd></dl>
+
+<hr>
+Data descriptors inherited from <a href="knapsack.html#Node">Node</a>:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables&nbsp;(if&nbsp;defined)</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object&nbsp;(if&nbsp;defined)</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Item">class <strong>Item</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Item">Item</a>(value,&nbsp;weight)<br>
+&nbsp;<br>
+#&nbsp;%%<br>
+#class&nbsp;used&nbsp;to&nbsp;store&nbsp;an&nbsp;item&nbsp;with&nbsp;its&nbsp;value&nbsp;and&nbsp;weight<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Item-__init__"><strong>__init__</strong></a>(self, value, weight)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Item-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Item-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Limit_bruteforce">class <strong>Limit_bruteforce</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">#&nbsp;%%<br>
+#If&nbsp;we&nbsp;suppose&nbsp;1&nbsp;possibility&nbsp;is&nbsp;test&nbsp;un&nbsp;1ns&nbsp;(optimistic),&nbsp;it&nbsp;takes&nbsp;2^n&nbsp;ns,&nbsp;so&nbsp;e&nbsp;limit&nbsp;so&nbsp;its&nbsp;doesn't&nbsp;take&nbsp;to&nbsp;much&nbsp;time<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+Data and other attributes defined here:<br>
+<dl><dt><strong>value</strong> = 20</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Node">class <strong>Node</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Node">Node</a>(level,&nbsp;t_value,&nbsp;t_weight,&nbsp;prev_items)<br>
+&nbsp;<br>
+#class&nbsp;used&nbsp;for&nbsp;the&nbsp;Branch&nbsp;and&nbsp;Bound<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Node-__init__"><strong>__init__</strong></a>(self, level, t_value, t_weight, prev_items)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Param_tests">class <strong>Param_tests</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">#&nbsp;%%<br>
+#We&nbsp;use&nbsp;a&nbsp;class&nbsp;so&nbsp;all&nbsp;the&nbsp;values&nbsp;can&nbsp;be&nbsp;accessed&nbsp;in&nbsp;the&nbsp;processes&nbsp;(equivalent&nbsp;to&nbsp;global&nbsp;variable)<br>
+#As&nbsp;the&nbsp;content&nbsp;of&nbsp;the&nbsp;class&nbsp;is&nbsp;copy&nbsp;when&nbsp;created&nbsp;a&nbsp;process,&nbsp;its&nbsp;easier&nbsp;than&nbsp;passing&nbsp;in&nbsp;parameter&nbsp;all&nbsp;the&nbsp;variables<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+Data and other attributes defined here:<br>
+<dl><dt><strong>accumulator</strong> = None</dl>
+
+<dl><dt><strong>algos</strong> = None</dl>
+
+<dl><dt><strong>dirname</strong> = None</dl>
+
+<dl><dt><strong>dirnames</strong> = None</dl>
+
+<dl><dt><strong>filename</strong> = None</dl>
+
+<dl><dt><strong>filenames</strong> = None</dl>
+
+<dl><dt><strong>formatting</strong> = None</dl>
+
+<dl><dt><strong>generators</strong> = None</dl>
+
+<dl><dt><strong>i_accumulator</strong> = None</dl>
+
+<dl><dt><strong>i_current</strong> = 0</dl>
+
+<dl><dt><strong>interval_values</strong> = None</dl>
+
+<dl><dt><strong>interval_weights</strong> = None</dl>
+
+<dl><dt><strong>list_items_nb_objects</strong> = None</dl>
+
+<dl><dt><strong>list_nb_objects</strong> = None</dl>
+
+<dl><dt><strong>lock</strong> = None</dl>
+
+<dl><dt><strong>max_capacities_nb_objects</strong> = None</dl>
+
+<dl><dt><strong>nb_algos</strong> = None</dl>
+
+<dl><dt><strong>nb_list_nb_objects</strong> = None</dl>
+
+<dl><dt><strong>nb_tests_each</strong> = 0</dl>
+
+<dl><dt><strong>nb_threads</strong> = None</dl>
+
+<dl><dt><strong>nb_total</strong> = None</dl>
+
+<dl><dt><strong>print_lists</strong> = False</dl>
+
+<dl><dt><strong>print_nb_nodes_explored</strong> = False</dl>
+
+<dl><dt><strong>print_nb_objects</strong> = False</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Pareto">class <strong>Pareto</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Pareto">Pareto</a>(algoName,&nbsp;optimalValue,&nbsp;referenceTime,&nbsp;valueGap,&nbsp;timeGap)<br>
+&nbsp;<br>
+#for&nbsp;pareto&nbsp;frontier&nbsp;and&nbsp;analysis<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Pareto-__init__"><strong>__init__</strong></a>(self, algoName, optimalValue, referenceTime, valueGap, timeGap)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Pareto-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Results">class <strong>Results</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Results">Results</a>(items_selected:&nbsp;list[knapsack.<a href="#Item">Item</a>],&nbsp;execution_time,&nbsp;total_value,&nbsp;capacity_left)<br>
+&nbsp;<br>
+#Use&nbsp;by&nbsp;the&nbsp;differents&nbsp;algorithms&nbsp;at&nbsp;the&nbsp;end,&nbsp;they&nbsp;return&nbsp;the&nbsp;result&nbsp;as&nbsp;a&nbsp;Class&nbsp;(easier&nbsp;to&nbsp;manipulate)<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Results-__init__"><strong>__init__</strong></a>(self, items_selected: list[knapsack.Item], execution_time, total_value, capacity_left)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Results-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Results-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Sample">class <strong>Sample</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Sample">Sample</a>(nb_bits,&nbsp;bits=None)<br>
+&nbsp;<br>
+#class&nbsp;used&nbsp;for&nbsp;the&nbsp;genetics&nbsp;knapsack<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Sample-__init__"><strong>__init__</strong></a>(self, nb_bits, bits=None)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Sample-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Sample-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="Sample-fitness"><strong>fitness</strong></a>(self, weights, values, max_weight)</dt><dd><span class="code">#Compute&nbsp;the&nbsp;fitness&nbsp;of&nbsp;the&nbsp;sample</span></dd></dl>
+
+<hr>
+Data and other attributes defined here:<br>
+<dl><dt><strong>max_weight</strong> = 0</dl>
+
+<dl><dt><strong>strategy</strong> = 'ratio'</dl>
+
+<dl><dt><strong>tab_max_weight</strong> = []</dl>
+
+<dl><dt><strong>tab_values</strong> = []</dl>
+
+<dl><dt><strong>tab_weights</strong> = []</dl>
+
+<dl><dt><strong>values</strong> = []</dl>
+
+<dl><dt><strong>weights</strong> = []</dl>
+
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Var_storage">class <strong>Var_storage</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code">#&nbsp;%%<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+Data and other attributes defined here:<br>
+<dl><dt><strong>var_g</strong> = None</dl>
+
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-ant_main"><strong>ant_main</strong></a>()</dt></dl>
+ <dl><dt><a name="-ant_menu"><strong>ant_menu</strong></a>(event)</dt></dl>
+ <dl><dt><a name="-append_alphas"><strong>append_alphas</strong></a>(alphas, configs)</dt><dd><span class="code">Function&nbsp;that&nbsp;append&nbsp;the&nbsp;alphas&nbsp;at&nbsp;the&nbsp;end&nbsp;of&nbsp;the&nbsp;config&nbsp;for&nbsp;all&nbsp;initial&nbsp;configs&nbsp;and&nbsp;alphas"<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;alphas&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;list&nbsp;of&nbsp;the&nbsp;alphas<br>
+&nbsp;&nbsp;configs&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;list&nbsp;of&nbsp;the&nbsp;configs</span></dd></dl>
+ <dl><dt><a name="-average_metrics"><strong>average_metrics</strong></a>(folder_path)</dt><dd><span class="code">Gather&nbsp;all&nbsp;the&nbsp;file&nbsp;run.csv&nbsp;in&nbsp;the&nbsp;folder,&nbsp;and&nbsp;compute&nbsp;a&nbsp;mean&nbsp;of&nbsp;the&nbsp;metrics&nbsp;for&nbsp;each&nbsp;algorithm&nbsp;and&nbsp;each&nbsp;run</span></dd></dl>
+ <dl><dt><a name="-bandb_main"><strong>bandb_main</strong></a>()</dt><dd><span class="code">#&nbsp;%%<br>
+#@d</span></dd></dl>
+ <dl><dt><a name="-benchmark_or_library_all"><strong>benchmark_or_library_all</strong></a>()</dt><dd><span class="code">The&nbsp;subject&nbsp;asks&nbsp;us&nbsp;to&nbsp;only&nbsp;consider&nbsp;1&nbsp;constraint&nbsp;at&nbsp;a&nbsp;time.<br>
+However&nbsp;in&nbsp;the&nbsp;OR&nbsp;library,&nbsp;the&nbsp;optimal&nbsp;value&nbsp;is&nbsp;done&nbsp;when&nbsp;all&nbsp;constraints&nbsp;are&nbsp;respected.<br>
+Therefore,&nbsp;we&nbsp;will&nbsp;show&nbsp;the&nbsp;real&nbsp;optimal&nbsp;value,&nbsp;if&nbsp;all&nbsp;constraints&nbsp;where&nbsp;considered&nbsp;and&nbsp;the&nbsp;relaxed&nbsp;optimal&nbsp;value&nbsp;when&nbsp;only&nbsp;1&nbsp;constraint&nbsp;is&nbsp;considered<br>
+&nbsp;<br>
+We&nbsp;take&nbsp;greedy&nbsp;by&nbsp;ratio&nbsp;on&nbsp;fractional&nbsp;knapsack&nbsp;as&nbsp;the&nbsp;relaxed&nbsp;optimal&nbsp;value.&nbsp;Because&nbsp;the&nbsp;approach&nbsp;is&nbsp;optimal&nbsp;and&nbsp;it's&nbsp;fractional&nbsp;-&gt;&nbsp;always&nbsp;better&nbsp;than&nbsp;0/1&nbsp;knapsack</span></dd></dl>
+ <dl><dt><a name="-benchmark_pisinger_all"><strong>benchmark_pisinger_all</strong></a>()</dt></dl>
+ <dl><dt><a name="-bottom_up_main"><strong>bottom_up_main</strong></a>()</dt><dd><span class="code">#@d</span></dd></dl>
+ <dl><dt><a name="-brut_force_graphe"><strong>brut_force_graphe</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;graph&nbsp;comparing:<br>
+&nbsp;&nbsp;-&nbsp;the&nbsp;measured&nbsp;execution&nbsp;time&nbsp;of&nbsp;the&nbsp;brute&nbsp;force&nbsp;knapsack&nbsp;algorithm<br>
+&nbsp;&nbsp;-&nbsp;the&nbsp;theoretical&nbsp;time&nbsp;complexity&nbsp;O(2^n)<br>
+The&nbsp;theoretical&nbsp;curve&nbsp;is&nbsp;scaled&nbsp;so&nbsp;that&nbsp;both&nbsp;curves&nbsp;are&nbsp;comparable&nbsp;visually.</span></dd></dl>
+ <dl><dt><a name="-brute_force_menu"><strong>brute_force_menu</strong></a>(event)</dt></dl>
+ <dl><dt><a name="-check_problem"><strong>check_problem</strong></a>(function_name, items, c)</dt><dd><span class="code">Check&nbsp;if&nbsp;this&nbsp;is&nbsp;a&nbsp;valid&nbsp;problem.<br>
+That&nbsp;is,&nbsp;a&nbsp;positive&nbsp;knapsack&nbsp;capacity&nbsp;and&nbsp;items&nbsp;with&nbsp;a&nbsp;positive&nbsp;value&nbsp;and&nbsp;weight.<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;function_name&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;function&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;List&nbsp;of&nbsp;itmes&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;c&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;knapsack</span></dd></dl>
+ <dl><dt><a name="-create_thread_run_algos"><strong>create_thread_run_algos</strong></a>()</dt><dd><span class="code">Create&nbsp;all&nbsp;variables&nbsp;lock&nbsp;and&nbsp;accumators&nbsp;the&nbsp;threads/process,&nbsp;start&nbsp;them&nbsp;and&nbsp;wait&nbsp;for&nbsp;them&nbsp;to&nbsp;finish<br>
+&nbsp;<br>
+Conditions<br>
+----------<br>
+&nbsp;<br>
+All&nbsp;the&nbsp;necessary&nbsp;values&nbsp;are&nbsp;already&nbsp;initialised&nbsp;in&nbsp;Param_test&nbsp;(inclusing&nbsp;the&nbsp;number&nbsp;of&nbsp;threads)</span></dd></dl>
+ <dl><dt><a name="-crossover"><strong>crossover</strong></a>(parents: list[knapsack.Sample], nb_bits)</dt><dd><span class="code">Do&nbsp;a&nbsp;crossover&nbsp;regarding&nbsp;to&nbsp;the&nbsp;2&nbsp;parents<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;parents&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;2&nbsp;parents<br>
+&nbsp;&nbsp;nb_bits&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;number&nbsp;of&nbsp;bits&nbsp;of&nbsp;a&nbsp;sample&nbsp;=&nbsp;number&nbsp;of&nbsp;objects</span></dd></dl>
+ <dl><dt><a name="-distrib_option"><strong>distrib_option</strong></a>(dist)</dt></dl>
+ <dl><dt><a name="-dp_top_down"><strong>dp_top_down</strong></a>(items, capacity, verbose=False)</dt><dd><span class="code">Knapsack&nbsp;<br>
+Dynamic&nbsp;Programming&nbsp;(Top-Down&nbsp;/&nbsp;Memoized&nbsp;Recursion)<br>
+&nbsp;<br>
+Parameters&nbsp;<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;list&nbsp;of&nbsp;items&nbsp;(value,&nbsp;weight)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;:&nbsp;maximum&nbsp;weight&nbsp;capacity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;:&nbsp;writes&nbsp;the&nbsp;dictionnaries&nbsp;(False&nbsp;by&nbsp;default)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;the&nbsp;share&nbsp;of&nbsp;the&nbsp;DP&nbsp;table&nbsp;that&nbsp;was&nbsp;effectively&nbsp;explored&nbsp;(alpha)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;res&nbsp;:&nbsp;<a href="#Results">Results</a>&nbsp;(items_selected,&nbsp;execution_time,&nbsp;total_value,&nbsp;capacity_left)<br>
+&nbsp;<br>
+The&nbsp;dictionary&nbsp;"m"&nbsp;acts&nbsp;as&nbsp;a&nbsp;memory&nbsp;table&nbsp;in&nbsp;the&nbsp;top-down&nbsp;dynamic&nbsp;programming&nbsp;approach.&nbsp;<br>
+It&nbsp;stores&nbsp;the&nbsp;solutions&nbsp;of&nbsp;subproblems&nbsp;already&nbsp;solved,&nbsp;identified&nbsp;by&nbsp;the&nbsp;pair&nbsp;(i,W),&nbsp;<br>
+representing&nbsp;the&nbsp;index&nbsp;of&nbsp;the&nbsp;current&nbsp;<a href="builtins.html#object">object</a>&nbsp;and&nbsp;the&nbsp;remaining&nbsp;capacity.&nbsp;<br>
+This&nbsp;memory&nbsp;avoids&nbsp;unnecessary&nbsp;recomputations&nbsp;and&nbsp;significantly&nbsp;reduces&nbsp;the&nbsp;algorithm's&nbsp;time&nbsp;complexity.<br>
+&nbsp;<br>
+Example&nbsp;:&nbsp;<br>
+For&nbsp;example,&nbsp;suppose&nbsp;that&nbsp;during&nbsp;the&nbsp;recursion,&nbsp;<br>
+the&nbsp;algorithm&nbsp;selects&nbsp;<a href="builtins.html#object">object</a>&nbsp;1&nbsp;(weight&nbsp;2)&nbsp;and&nbsp;then&nbsp;<a href="builtins.html#object">object</a>&nbsp;3&nbsp;(weight&nbsp;2),&nbsp;<br>
+leading&nbsp;to&nbsp;the&nbsp;subproblem&nbsp;call&nbsp;(i=5,W=10-4=6).&nbsp;<br>
+The&nbsp;optimal&nbsp;value&nbsp;associated&nbsp;with&nbsp;this&nbsp;state&nbsp;is&nbsp;then&nbsp;calculated&nbsp;and&nbsp;stored&nbsp;in&nbsp;the&nbsp;dictionary&nbsp;"m".&nbsp;<br>
+Later,&nbsp;another&nbsp;branch&nbsp;of&nbsp;the&nbsp;recursion&nbsp;selects&nbsp;<a href="builtins.html#object">object</a>&nbsp;2&nbsp;(weight&nbsp;3)&nbsp;and&nbsp;then&nbsp;<a href="builtins.html#object">object</a>&nbsp;4&nbsp;(weight&nbsp;1),&nbsp;<br>
+which&nbsp;also&nbsp;leads&nbsp;to&nbsp;the&nbsp;same&nbsp;subproblem&nbsp;(i=5,W=6).&nbsp;<br>
+Thanks&nbsp;to&nbsp;memoization,&nbsp;the&nbsp;result&nbsp;is&nbsp;directly&nbsp;retrieved&nbsp;from&nbsp;"m",&nbsp;<br>
+thus&nbsp;avoiding&nbsp;recalculating&nbsp;all&nbsp;the&nbsp;recursive&nbsp;calls&nbsp;associated&nbsp;with&nbsp;this&nbsp;state.<br>
+&nbsp;<br>
+The&nbsp;"choice"&nbsp;dictionary&nbsp;records,&nbsp;for&nbsp;each&nbsp;subproblem&nbsp;(i,&nbsp;W),&nbsp;whether&nbsp;<a href="builtins.html#object">object</a>&nbsp;i&nbsp;was&nbsp;chosen&nbsp;in&nbsp;the&nbsp;optimal&nbsp;solution.&nbsp;<br>
+Once&nbsp;the&nbsp;dynamic&nbsp;programming&nbsp;is&nbsp;complete,&nbsp;<br>
+it&nbsp;allows&nbsp;for&nbsp;easy&nbsp;reconstruction&nbsp;of&nbsp;the&nbsp;optimal&nbsp;solution&nbsp;by&nbsp;traversing&nbsp;the&nbsp;objects&nbsp;from&nbsp;index&nbsp;0&nbsp;with&nbsp;the&nbsp;initial&nbsp;capacity.&nbsp;<br>
+At&nbsp;each&nbsp;step,&nbsp;if&nbsp;"choice[(i,&nbsp;W)]"&nbsp;=&nbsp;1,&nbsp;<br>
+<a href="builtins.html#object">object</a>&nbsp;i&nbsp;is&nbsp;added&nbsp;to&nbsp;the&nbsp;solution&nbsp;and&nbsp;the&nbsp;remaining&nbsp;capacity&nbsp;W&nbsp;is&nbsp;decremented&nbsp;by&nbsp;the&nbsp;<a href="builtins.html#object">object</a>'s&nbsp;weight;&nbsp;<br>
+otherwise,&nbsp;the&nbsp;process&nbsp;moves&nbsp;to&nbsp;the&nbsp;next&nbsp;<a href="builtins.html#object">object</a>.&nbsp;<br>
+This&nbsp;mechanism&nbsp;ensures&nbsp;that&nbsp;the&nbsp;final&nbsp;solution&nbsp;respects&nbsp;both&nbsp;the&nbsp;maximum&nbsp;capacity&nbsp;and&nbsp;the&nbsp;optimal&nbsp;total&nbsp;value.</span></dd></dl>
+ <dl><dt><a name="-dyn_prog_menu"><strong>dyn_prog_menu</strong></a>(event)</dt></dl>
+ <dl><dt><a name="-efficiency"><strong>efficiency</strong></a>(vGap, tGap)</dt></dl>
+ <dl><dt><a name="-enumerate_parameters"><strong>enumerate_parameters</strong></a>(l1, l2, l3, l4, l5)</dt></dl>
+ <dl><dt><a name="-exec_all_test"><strong>exec_all_test</strong></a>(current_test)</dt></dl>
+ <dl><dt><a name="-extract_gaps"><strong>extract_gaps</strong></a>(path, benchmarkType)</dt><dd><span class="code">you&nbsp;must&nbsp;enter&nbsp;the&nbsp;path&nbsp;to&nbsp;the&nbsp;folder&nbsp;where&nbsp;there&nbsp;are&nbsp;all&nbsp;the&nbsp;results&nbsp;of&nbsp;analysis</span></dd></dl>
+ <dl><dt><a name="-fprintg"><strong>fprintg</strong></a>(filename, g: list[knapsack.Item], nb_items)</dt></dl>
+ <dl><dt><a name="-fptas"><strong>fptas</strong></a>(items: list[knapsack.Item], max_capacity, epsilon, verbose=False)</dt><dd><span class="code">Knapsack&nbsp;<br>
+Fully&nbsp;Polynomial&nbsp;Time&nbsp;Approximation&nbsp;<br>
+principle&nbsp;:&nbsp;rescale&nbsp;the&nbsp;values&nbsp;item&nbsp;and&nbsp;compute&nbsp;the&nbsp;dynamic&nbsp;programmin&nbsp;using&nbsp;these&nbsp;rescale&nbsp;values&nbsp;<br>
+&nbsp;<br>
+Parameters&nbsp;<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;list&nbsp;of&nbsp;items&nbsp;(value,&nbsp;weight)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_capacity&nbsp;:&nbsp;maximum&nbsp;weight&nbsp;capacity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;epsilon<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;res&nbsp;:&nbsp;<a href="#Results">Results</a>&nbsp;(items_selected,&nbsp;execution_time,&nbsp;total_value,&nbsp;capacity_left)</span></dd></dl>
+ <dl><dt><a name="-fractional_knapsack"><strong>fractional_knapsack</strong></a>(data: list[knapsack.Item], max_capacity, print_results=False)</dt><dd><span class="code">Fractional&nbsp;Knapsack<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;A&nbsp;list&nbsp;of&nbsp;class&nbsp;<a href="#Item">Item</a>&nbsp;containing&nbsp;all&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_capacity&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print_results&nbsp;&nbsp;&nbsp;:&nbsp;set&nbsp;to&nbsp;true&nbsp;if&nbsp;we&nbsp;want&nbsp;to&nbsp;print&nbsp;the&nbsp;results<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;results&nbsp;:&nbsp;a&nbsp;class&nbsp;<a href="#Results">Results</a>&nbsp;containing&nbsp;the&nbsp;results</span></dd></dl>
+ <dl><dt><a name="-gen_all_configuration"><strong>gen_all_configuration</strong></a>(configs=None)</dt><dd><span class="code">We&nbsp;run&nbsp;the&nbsp;algorithm&nbsp;for&nbsp;all&nbsp;the&nbsp;configuration&nbsp;of&nbsp;objects<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;configs&nbsp;&nbsp;&nbsp;:&nbsp;hand-written&nbsp;configs&nbsp;if&nbsp;we&nbsp;want&nbsp;to&nbsp;call&nbsp;the&nbsp;fonction&nbsp;elsewhere</span></dd></dl>
+ <dl><dt><a name="-gen_all_configuration_david"><strong>gen_all_configuration_david</strong></a>()</dt><dd><span class="code">Set&nbsp;a&nbsp;list&nbsp;of&nbsp;hand-written&nbsp;configuration&nbsp;and&nbsp;run&nbsp;them</span></dd></dl>
+ <dl><dt><a name="-gen_all_configuration_david_aux"><strong>gen_all_configuration_david_aux</strong></a>(configs_p, alphas)</dt><dd><span class="code">Generate&nbsp;the&nbsp;results&nbsp;for&nbsp;the&nbsp;knapsack&nbsp;algorithms&nbsp;for&nbsp;David's&nbsp;format&nbsp;for&nbsp;all&nbsp;configurations&nbsp;and&nbsp;alphas<br>
+&nbsp;<br>
+Parameters<br>
+----------&nbsp;&nbsp;<br>
+&nbsp;&nbsp;config_p&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;list&nbsp;of&nbsp;configuration&nbsp;for&nbsp;the&nbsp;generator<br>
+&nbsp;&nbsp;alphas&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;list&nbsp;of&nbsp;values&nbsp;of&nbsp;alphas</span></dd></dl>
+ <dl><dt><a name="-gen_all_data"><strong>gen_all_data</strong></a>(configs, alphas)</dt><dd><span class="code">Function&nbsp;that&nbsp;takes&nbsp;in&nbsp;parameter&nbsp;the&nbsp;list&nbsp;of&nbsp;configuration&nbsp;and&nbsp;generate&nbsp;the&nbsp;average,&nbsp;results&nbsp;and&nbsp;graphs<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;<br>
+&nbsp;&nbsp;configs&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;list&nbsp;of&nbsp;configuration<br>
+&nbsp;&nbsp;alphas&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;liste&nbsp;of&nbsp;the&nbsp;alphas</span></dd></dl>
+ <dl><dt><a name="-gen_gaps"><strong>gen_gaps</strong></a>(folder_path)</dt><dd><span class="code">Function&nbsp;that&nbsp;generate&nbsp;the&nbsp;file&nbsp;results.csv&nbsp;(with&nbsp;time&nbsp;and&nbsp;value&nbsp;gaps)&nbsp;for&nbsp;a&nbsp;specific&nbsp;distribution&nbsp;and&nbsp;parameters&nbsp;with&nbsp;the&nbsp;average.csv<br>
+&nbsp;<br>
+Parameter<br>
+---------<br>
+&nbsp;&nbsp;folder_path&nbsp;&nbsp;&nbsp;:&nbsp;path&nbsp;to&nbsp;the&nbsp;folder&nbsp;containing&nbsp;the&nbsp;cataser</span></dd></dl>
+ <dl><dt><a name="-gen_graphic_nb_objects"><strong>gen_graphic_nb_objects</strong></a>(configs, alphas)</dt><dd><span class="code">Function&nbsp;that&nbsp;generate&nbsp;the&nbsp;value&nbsp;of&nbsp;different&nbsp;metrics&nbsp;according&nbsp;to&nbsp;the&nbsp;number&nbsp;of&nbsp;objects,&nbsp;for&nbsp;every&nbsp;algorithm</span></dd></dl>
+ <dl><dt><a name="-gen_graphics"><strong>gen_graphics</strong></a>(folder_path)</dt></dl>
+ <dl><dt><a name="-gen_graphics_thomas"><strong>gen_graphics_thomas</strong></a>(configs, alphas)</dt><dd><span class="code">Generate&nbsp;the&nbsp;graphics&nbsp;results&nbsp;for&nbsp;every&nbsp;configuration,&nbsp;of&nbsp;each&nbsp;metric&nbsp;according&nbsp;to&nbsp;the&nbsp;alphas<br>
+&nbsp;<br>
+Conditions<br>
+----------<br>
+&nbsp;<br>
+We&nbsp;suppose&nbsp;that&nbsp;<a href="#Param_tests">Param_tests</a>.nb_test_each&nbsp;as&nbsp;been&nbsp;initialise&nbsp;before</span></dd></dl>
+ <dl><dt><a name="-gen_pareto_frontier"><strong>gen_pareto_frontier</strong></a>(gapData, outputFolder='report/images/')</dt><dd><span class="code">gapData&nbsp;:&nbsp;dict&nbsp;{test_name:&nbsp;[<a href="#Pareto">Pareto</a>,&nbsp;<a href="#Pareto">Pareto</a>,&nbsp;...]}<br>
+outputFolder&nbsp;:&nbsp;chemin&nbsp;du&nbsp;dossier&nbsp;de&nbsp;sortie<br>
+Chaque&nbsp;objet&nbsp;<a href="#Pareto">Pareto</a>&nbsp;doit&nbsp;avoir&nbsp;:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;algo&nbsp;(nom&nbsp;de&nbsp;l'algorithme)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;gapV&nbsp;(valueGap,&nbsp;axe&nbsp;X)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;gapT&nbsp;(timeGap,&nbsp;axe&nbsp;Y)</span></dd></dl>
+ <dl><dt><a name="-gen_prog_menu"><strong>gen_prog_menu</strong></a>(event)</dt></dl>
+ <dl><dt><a name="-gen_reste_graphics"><strong>gen_reste_graphics</strong></a>(folder_path)</dt><dd><span class="code">Function&nbsp;that&nbsp;average&nbsp;the&nbsp;metric&nbsp;and&nbsp;generate&nbsp;the&nbsp;graphics&nbsp;for&nbsp;a&nbsp;specific&nbsp;distribution,&nbsp;given&nbsp;by&nbsp;the&nbsp;folder&nbsp;path<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;folder_path&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;path&nbsp;of&nbsp;the&nbsp;folder&nbsp;we&nbsp;want&nbsp;to&nbsp;generate&nbsp;the&nbsp;graphics</span></dd></dl>
+ <dl><dt><a name="-gen_test_all_algorithms"><strong>gen_test_all_algorithms</strong></a>(filename)</dt><dd><span class="code">For&nbsp;every&nbsp;algorithm&nbsp;selected&nbsp;and&nbsp;number&nbsp;of&nbsp;objects,&nbsp;we&nbsp;run&nbsp;the&nbsp;algorithms<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;filename&nbsp;&nbsp;:&nbsp;the&nbsp;name&nbsp;of&nbsp;the&nbsp;file&nbsp;where&nbsp;to&nbsp;store&nbsp;the&nbsp;results</span></dd></dl>
+ <dl><dt><a name="-generate_initial_population"><strong>generate_initial_population</strong></a>(nb_initial, nb_objects)</dt><dd><span class="code">Generate&nbsp;the&nbsp;initial&nbsp;population&nbsp;and&nbsp;returns&nbsp;it<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;nb_initial&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;initial&nbsp;population&nbsp;(number&nbsp;of&nbsp;samples)<br>
+&nbsp;&nbsp;nb_objects&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;number&nbsp;of&nbsp;objects&nbsp;in&nbsp;each&nbsp;sample</span></dd></dl>
+ <dl><dt><a name="-generate_random_genetics"><strong>generate_random_genetics</strong></a>()</dt><dd><span class="code">Test&nbsp;the&nbsp;genetics&nbsp;knapsack&nbsp;on&nbsp;a&nbsp;set&nbsp;of&nbsp;item<br>
+&nbsp;<br>
+Remarque<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;To&nbsp;execute&nbsp;this&nbsp;function,&nbsp;convert&nbsp;the&nbsp;.ipynb&nbsp;to&nbsp;a&nbsp;.py&nbsp;using&nbsp;:&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;"jupyter&nbsp;nbconvert&nbsp;--to&nbsp;script&nbsp;knapsack.ipynb"&nbsp;then&nbsp;run&nbsp;it&nbsp;on&nbsp;python,&nbsp;its&nbsp;much&nbsp;faster</span></dd></dl>
+ <dl><dt><a name="-generate_randomize_tests"><strong>generate_randomize_tests</strong></a>(nb_tests, seed=42)</dt><dd><span class="code">#@d<br>
+#generate&nbsp;a&nbsp;certain&nbsp;number&nbsp;of&nbsp;test&nbsp;for&nbsp;the&nbsp;randomize&nbsp;approach&nbsp;with&nbsp;the&nbsp;specific&nbsp;seed</span></dd></dl>
+ <dl><dt><a name="-generate_tests"><strong>generate_tests</strong></a>()</dt><dd><span class="code">we&nbsp;mainly&nbsp;focus&nbsp;on&nbsp;distribution&nbsp;and&nbsp;their&nbsp;effects<br>
+4&nbsp;cases&nbsp;:<br>
+-&nbsp;both&nbsp;uniform<br>
+-&nbsp;both&nbsp;normal<br>
+-&nbsp;V&nbsp;:&nbsp;uniform,&nbsp;W&nbsp;:&nbsp;normal<br>
+-&nbsp;V&nbsp;:&nbsp;normal,&nbsp;W&nbsp;:&nbsp;uniform<br>
+&nbsp;<br>
+For&nbsp;simplicity&nbsp;we&nbsp;fix&nbsp;:<br>
+-&nbsp;nb_runs&nbsp;=&nbsp;10<br>
+-&nbsp;nb_items&nbsp;=&nbsp;100<br>
+-&nbsp;capacity&nbsp;=&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;uniform,&nbsp;uniform&nbsp;=&nbsp;(min&nbsp;+&nbsp;max)/2<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;normal,&nbsp;uniform&nbsp;=&nbsp;mean&nbsp;x&nbsp;100<br>
+&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;uniform,&nbsp;normal&nbsp;=&nbsp;(uniform+normal)/2<br>
+&nbsp;<br>
+for&nbsp;each&nbsp;cases,&nbsp;we&nbsp;look&nbsp;when&nbsp;the&nbsp;parameters&nbsp;are&nbsp;:<br>
+-&nbsp;far&nbsp;apart<br>
+-&nbsp;close</span></dd></dl>
+ <dl><dt><a name="-generator"><strong>generator</strong></a>(nb_items, weight_distrib, weight_param, value_distrib, value_param, alpha=None)</dt><dd><span class="code"><a href="#Item">Item</a>&nbsp;Generator<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_items&nbsp;&nbsp;&nbsp;:&nbsp;number&nbsp;of&nbsp;items&nbsp;generated<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_distrib&nbsp;&amp;&nbsp;value_distrib&nbsp;:&nbsp;uniform&nbsp;|&nbsp;normal&nbsp;|&nbsp;exponential&nbsp;|&nbsp;pareto<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;&amp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;{"min":&nbsp;...&nbsp;,&nbsp;"max:&nbsp;...}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alpha&nbsp;:&nbsp;if&nbsp;a&nbsp;value&nbsp;of&nbsp;alpha&nbsp;is&nbsp;passed&nbsp;in&nbsp;parameter,&nbsp;return&nbsp;(alpha&nbsp;*&nbsp;Σpoids)&nbsp;as&nbsp;the&nbsp;capacity&nbsp;of&nbsp;the&nbsp;knapsack<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;list&nbsp;of&nbsp;class&nbsp;<a href="#Item">Item</a>&nbsp;with&nbsp;the&nbsp;items&nbsp;generated</span></dd></dl>
+ <dl><dt><a name="-generator_aux"><strong>generator_aux</strong></a>(dist, param, nb_items)</dt></dl>
+ <dl><dt><a name="-genetic_knapsack"><strong>genetic_knapsack</strong></a>(items: list[knapsack.Item], max_capacity, nb_generations, nb_initial, reproduction_rate, crossover_rate, mutation_rate, strategy_repair='ratio')</dt><dd><span class="code">Genetic&nbsp;Knapsack<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;a&nbsp;list&nbsp;of&nbsp;Class&nbsp;<a href="#Item">Item</a>&nbsp;containing&nbsp;all&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;capacity&nbsp;of&nbsp;the&nbsp;Knapsack<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_generation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;number&nbsp;of&nbsp;generation<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_initial&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;number&nbsp;of&nbsp;sample&nbsp;at&nbsp;the&nbsp;start<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reproduction_rate&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;rate&nbsp;for&nbsp;the&nbsp;reproduction<br>
+&nbsp;&nbsp;&nbsp;&nbsp;crossover_rate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;rate&nbsp;for&nbsp;the&nbsp;crossover<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mutation_rate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;rate&nbsp;for&nbsp;the&nbsp;mutation<br>
+&nbsp;&nbsp;&nbsp;&nbsp;strategy_repair&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;"ratio"&nbsp;or&nbsp;"random"<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;results&nbsp;:&nbsp;a&nbsp;class&nbsp;<a href="#Results">Results</a>&nbsp;containing&nbsp;the&nbsp;results</span></dd></dl>
+ <dl><dt><a name="-greedy"><strong>greedy</strong></a>(data, max_capacity, type_of_greedy)</dt><dd><span class="code">Knapsack&nbsp;Greedy&nbsp;0/1<br>
+&nbsp;<br>
+each&nbsp;item&nbsp;is&nbsp;represented&nbsp;by&nbsp;it's&nbsp;(value,&nbsp;weight)&nbsp;couple,&nbsp;we&nbsp;will&nbsp;consider&nbsp;them&nbsp;in&nbsp;the&nbsp;order&nbsp;of&nbsp;the&nbsp;data<br>
+i.e&nbsp;:&nbsp;data[0]&nbsp;is&nbsp;item&nbsp;1,&nbsp;data[1]&nbsp;is&nbsp;item&nbsp;2&nbsp;...<br>
+&nbsp;<br>
+Parameters&nbsp;<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;list&nbsp;of&nbsp;item<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_capacity&nbsp;&nbsp;&nbsp;:&nbsp;max&nbsp;capacity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;type_of_greedy&nbsp;:&nbsp;type&nbsp;of&nbsp;greedy&nbsp;{value,&nbsp;weight,&nbsp;ratio}<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;results&nbsp;:&nbsp;a&nbsp;class&nbsp;<a href="#Results">Results</a>&nbsp;containing&nbsp;the&nbsp;results</span></dd></dl>
+ <dl><dt><a name="-greedy_menu"><strong>greedy_menu</strong></a>(event)</dt></dl>
+ <dl><dt><a name="-knapsack_aco"><strong>knapsack_aco</strong></a>(items, capacity, nb_ants=20, nb_iterations=100, alpha=1.0, beta=2.0, evaporation=0.2)</dt><dd><span class="code">ant&nbsp;colony&nbsp;optimization&nbsp;for&nbsp;0/1&nbsp;knapsackimport&nbsp;random<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;List&nbsp;of&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;knapcack&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_ants&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Number&nbsp;of&nbsp;ants<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_iterations&nbsp;:&nbsp;Number&nbsp;of&nbsp;iterations<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alapha&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;weight&nbsp;of&nbsp;the&nbsp;pheromone,&nbsp;beta&nbsp;the&nbsp;weight&nbsp;of&nbsp;the&nbsp;heuristic<br>
+&nbsp;&nbsp;&nbsp;&nbsp;beta&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;evaopration&nbsp;&nbsp;&nbsp;:&nbsp;we&nbsp;decrease&nbsp;the&nbsp;level&nbsp;of&nbsp;pheormone&nbsp;on&nbsp;paths&nbsp;that&nbsp;are&nbsp;no&nbsp;longer&nbsp;choosen<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;best_value&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Best&nbsp;value&nbsp;(total&nbsp;value&nbsp;of&nbsp;the&nbsp;solution)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;best_solution&nbsp;:&nbsp;Best&nbsp;solution&nbsp;<br>
+&nbsp;<br>
+ant&nbsp;colony&nbsp;optimization&nbsp;for&nbsp;0/1&nbsp;knapsack</span></dd></dl>
+ <dl><dt><a name="-knapsack_aco_wrapper"><strong>knapsack_aco_wrapper</strong></a>(items, capacity, nb_ants=20, nb_iterations=30)</dt><dd><span class="code">Wrapper&nbsp;&nbsp;for&nbsp;knapsack&nbsp;ACO<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;List&nbsp;of&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;knapcack&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_ants&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Number&nbsp;of&nbsp;ants<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_iterations&nbsp;:&nbsp;Number&nbsp;of&nbsp;iterations<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;results&nbsp;:&nbsp;a&nbsp;class&nbsp;<a href="#Results">Results</a>&nbsp;containing&nbsp;the&nbsp;results</span></dd></dl>
+ <dl><dt><a name="-knapsack_bottom_up"><strong>knapsack_bottom_up</strong></a>(items, capacity)</dt><dd><span class="code">Knapsack&nbsp;<br>
+Dynamic&nbsp;Programming&nbsp;Bottom&nbsp;Up<br>
+&nbsp;<br>
+Parameters&nbsp;<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;list&nbsp;of&nbsp;items&nbsp;(value,&nbsp;weight)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;:&nbsp;maximum&nbsp;weight&nbsp;capacity<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;res&nbsp;:&nbsp;<a href="#Results">Results</a>&nbsp;(items_selected,&nbsp;execution_time,&nbsp;total_value,&nbsp;capacity_left)</span></dd></dl>
+ <dl><dt><a name="-knapsack_branch_and_bound_dfs"><strong>knapsack_branch_and_bound_dfs</strong></a>(items, capacity)</dt><dd><span class="code">Knapsack&nbsp;Branch&nbsp;and&nbsp;Bound&nbsp;:&nbsp;<br>
+dfs&nbsp;is&nbsp;used,&nbsp;so&nbsp;we&nbsp;explore&nbsp;evry&nbsp;branch&nbsp;level&nbsp;by&nbsp;level<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;List&nbsp;of&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;knapsack</span></dd></dl>
+ <dl><dt><a name="-knapsack_branch_and_bound_priorityqueue"><strong>knapsack_branch_and_bound_priorityqueue</strong></a>(items, capacity)</dt><dd><span class="code">Knapsck&nbsp;Branch&nbsp;and&nbsp;Bound&nbsp;Priority&nbsp;Queue&nbsp;:<br>
+same&nbsp;principle&nbsp;as&nbsp;the&nbsp;previous&nbsp;version,&nbsp;but&nbsp;with&nbsp;a&nbsp;priority&nbsp;queue<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;List&nbsp;of&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;knapsack</span></dd></dl>
+ <dl><dt><a name="-knapsack_branch_and_bound_priorityqueue_monte_carlo"><strong>knapsack_branch_and_bound_priorityqueue_monte_carlo</strong></a>(items, capacity)</dt><dd><span class="code">Knapsack&nbsp;using&nbsp;Monte&nbsp;carlo&nbsp;method&nbsp;in&nbsp;a&nbsp;Branch&nbsp;and&nbsp;Bound&nbsp;version<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;a&nbsp;list&nbsp;of&nbsp;Class&nbsp;<a href="#Item">Item</a>&nbsp;containing&nbsp;all&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_capacity:&nbsp;the&nbsp;capacity&nbsp;of&nbsp;the&nbsp;Knapsack<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;results&nbsp;:&nbsp;a&nbsp;class&nbsp;<a href="#Results">Results</a>&nbsp;containing&nbsp;the&nbsp;results</span></dd></dl>
+ <dl><dt><a name="-knapsack_brut_force"><strong>knapsack_brut_force</strong></a>(items, capacity, verbose=False, only_one_res=True)</dt><dd><span class="code">Knapsack&nbsp;Brut&nbsp;Force<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;list&nbsp;of&nbsp;items&nbsp;(value,&nbsp;weight)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;maximum&nbsp;weight&nbsp;capacity<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;writes&nbsp;in&nbsp;each&nbsp;step&nbsp;(False&nbsp;by&nbsp;default)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;only_one_res&nbsp;:&nbsp;return&nbsp;only&nbsp;one&nbsp;result&nbsp;(True&nbsp;by&nbsp;results)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;res&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;(by&nbsp;default)&nbsp;<a href="#Results">Results</a>&nbsp;(items_selected,&nbsp;execution_time,&nbsp;total_value,&nbsp;capacity_left)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;OR&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;list_res&nbsp;:&nbsp;(if&nbsp;only_one_res=False)&nbsp;list&nbsp;of&nbsp;<a href="#Results">Results</a></span></dd></dl>
+ <dl><dt><a name="-main_menu"><strong>main_menu</strong></a>()</dt></dl>
+ <dl><dt><a name="-mean_comp_dp_top_down"><strong>mean_comp_dp_top_down</strong></a>()</dt><dd><span class="code">Estimate&nbsp;the&nbsp;average&nbsp;proportion&nbsp;of&nbsp;DP&nbsp;states&nbsp;explored&nbsp;by&nbsp;the<br>
+Top-Down&nbsp;Dynamic&nbsp;Programming&nbsp;algorithm&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem<br>
+&nbsp;<br>
+The&nbsp;coefficient&nbsp;alpha&nbsp;represents&nbsp;the&nbsp;ratio&nbsp;between&nbsp;the&nbsp;number<br>
+of&nbsp;visited&nbsp;DP&nbsp;states&nbsp;and&nbsp;the&nbsp;total&nbsp;number&nbsp;of&nbsp;possible&nbsp;states&nbsp;(n&nbsp;x&nbsp;(C&nbsp;+&nbsp;1))<br>
+&nbsp;<br>
+This&nbsp;experiment&nbsp;evaluates&nbsp;how&nbsp;alpha&nbsp;evolves&nbsp;as&nbsp;a&nbsp;function&nbsp;of<br>
+the&nbsp;knapsack&nbsp;capacity&nbsp;for&nbsp;randomly&nbsp;generated&nbsp;instances</span></dd></dl>
+ <dl><dt><a name="-monte_carlo_choice"><strong>monte_carlo_choice</strong></a>(items: list[knapsack.Item], i_next_item: int, current_weight, current_value, max_capacity)</dt><dd><span class="code">Compute&nbsp;the&nbsp;choice&nbsp;with&nbsp;the&nbsp;monte&nbsp;carlo&nbsp;method<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items:&nbsp;a&nbsp;list&nbsp;of&nbsp;class&nbsp;<a href="#Item">Item</a>&nbsp;storing&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;&nbsp;&nbsp;i_next_item:&nbsp;the&nbsp;index&nbsp;of&nbsp;the&nbsp;item&nbsp;we&nbsp;need&nbsp;to&nbsp;know&nbsp;whether&nbsp;we&nbsp;want&nbsp;to&nbsp;place&nbsp;it&nbsp;or&nbsp;not<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+Return<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;or&nbsp;1&nbsp;depending&nbsp;of&nbsp;if&nbsp;we&nbsp;choose&nbsp;the&nbsp;next&nbsp;item&nbsp;or&nbsp;not</span></dd></dl>
+ <dl><dt><a name="-mutate"><strong>mutate</strong></a>(population: list[knapsack.Sample], nb_bits, mutation_rate)</dt><dd><span class="code">Mutate&nbsp;the&nbsp;population&nbsp;by&nbsp;randomly&nbsp;changing&nbsp;some&nbsp;bits<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;population&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;initial&nbsp;population<br>
+&nbsp;&nbsp;nb_bits&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;number&nbsp;of&nbsp;bits&nbsp;of&nbsp;a&nbsp;sample&nbsp;(=&nbsp;the&nbsp;number&nbsp;of&nbsp;objects)</span></dd></dl>
+ <dl><dt><a name="-next_generation"><strong>next_generation</strong></a>(population: list[knapsack.Sample], reproduction_rate, crossover_rate, mutation_rate, nb_bits, weights, values, max_weight)</dt><dd><span class="code">Compute&nbsp;the&nbsp;next&nbsp;generation&nbsp;of&nbsp;sample<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;population&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;population&nbsp;of&nbsp;sample<br>
+&nbsp;&nbsp;reproduction_rate&nbsp;:&nbsp;the&nbsp;rate&nbsp;for&nbsp;the&nbsp;reproduction<br>
+&nbsp;&nbsp;crossover_rate&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;rate&nbsp;for&nbsp;the&nbsp;crossover<br>
+&nbsp;&nbsp;mutation_rate&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;rate&nbsp;for&nbsp;the&nbsp;mutation<br>
+&nbsp;&nbsp;nb_bits&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;number&nbsp;of&nbsp;bits&nbsp;of&nbsp;a&nbsp;sample&nbsp;(=&nbsp;number&nbsp;of&nbsp;objects)<br>
+&nbsp;&nbsp;weights&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;weights&nbsp;of&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;values&nbsp;of&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;max_weight&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;capacity&nbsp;of&nbsp;the&nbsp;knapsack</span></dd></dl>
+ <dl><dt><a name="-print_results"><strong>print_results</strong></a>()</dt><dd><span class="code">Function&nbsp;that&nbsp;plot&nbsp;for&nbsp;each&nbsp;numerical&nbsp;metric,&nbsp;a&nbsp;graph&nbsp;of&nbsp;the&nbsp;value&nbsp;of&nbsp;this&nbsp;numerical&nbsp;metric&nbsp;as&nbsp;a&nbsp;function&nbsp;of&nbsp;the&nbsp;number&nbsp;of&nbsp;objects,&nbsp;for&nbsp;each&nbsp;<a href="builtins.html#object">object</a>.<br>
+Read&nbsp;in&nbsp;res_gen_all_csv&nbsp;after&nbsp;the&nbsp;generation</span></dd></dl>
+ <dl><dt><a name="-randomize_approach"><strong>randomize_approach</strong></a>(data: list[knapsack.Item], max_capacity: float, print_results=False)</dt><dd><span class="code">Version&nbsp;based&nbsp;pn&nbsp;Randomize&nbsp;approach&nbsp;<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;data&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;A&nbsp;list&nbsp;of&nbsp;class&nbsp;<a href="#Item">Item</a>&nbsp;containing&nbsp;the&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_capacity&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack<br>
+&nbsp;&nbsp;&nbsp;&nbsp;print_results&nbsp;&nbsp;&nbsp;:&nbsp;Set&nbsp;to&nbsp;true&nbsp;if&nbsp;we&nbsp;want&nbsp;to&nbsp;print&nbsp;the&nbsp;results<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;&nbsp;:&nbsp;a&nbsp;class&nbsp;result&nbsp;containing&nbsp;the&nbsp;results&nbsp;of&nbsp;the&nbsp;knapsack</span></dd></dl>
+ <dl><dt><a name="-read_and_format_or_library"><strong>read_and_format_or_library</strong></a>(test_path)</dt><dd><span class="code">Made&nbsp;for&nbsp;or_library&nbsp;mknap1&nbsp;only<br>
+HOWEVER,&nbsp;I&nbsp;ALREADY&nbsp;PREFORMATED&nbsp;THE&nbsp;FILES&nbsp;AS&nbsp;TO<br>
+&nbsp;<br>
+nb_items&nbsp;optimal_value<br>
+value_of_each_item<br>
+weight_of_each_item&nbsp;(constraint)<br>
+bag_limit</span></dd></dl>
+ <dl><dt><a name="-read_and_format_pisinger"><strong>read_and_format_pisinger</strong></a>(test_path, optimal_res_path)</dt><dd><span class="code">Made&nbsp;for&nbsp;pisinger&nbsp;format&nbsp;file&nbsp;only&nbsp;as&nbsp;to<br>
+1st&nbsp;line&nbsp;:&nbsp;nb&nbsp;of&nbsp;item&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;of&nbsp;the&nbsp;bag<br>
+all&nbsp;others&nbsp;lines&nbsp;:&nbsp;value&nbsp;weight,&nbsp;1&nbsp;<a href="builtins.html#object">object</a>/line</span></dd></dl>
+ <dl><dt><a name="-repair"><strong>repair</strong></a>(childrens: list[knapsack.Sample], weights, values, max_weight)</dt><dd><span class="code">Repair&nbsp;a&nbsp;sample&nbsp;if&nbsp;the&nbsp;sum&nbsp;of&nbsp;the&nbsp;weights&nbsp;of&nbsp;the&nbsp;objects&nbsp;selected&nbsp;if&nbsp;greater&nbsp;than&nbsp;the&nbsp;capacity<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;childrends&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;list&nbsp;of&nbsp;childrens&nbsp;generated<br>
+&nbsp;&nbsp;weights&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;weights&nbsp;of&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;values&nbsp;of&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;max_capacity&nbsp;&nbsp;:&nbsp;the&nbsp;capacity&nbsp;of&nbsp;the&nbsp;knapsack</span></dd></dl>
+ <dl><dt><a name="-run_algos_process"><strong>run_algos_process</strong></a>(id_process: int, lock, accumulator, i_accumulator)</dt><dd><span class="code">Function&nbsp;used&nbsp;by&nbsp;the&nbsp;threads/processes&nbsp;to&nbsp;run&nbsp;algorithms&nbsp;and&nbsp;store&nbsp;the&nbsp;results<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;id_process&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;id&nbsp;of&nbsp;the&nbsp;thread&nbsp;created&nbsp;in&nbsp;the&nbsp;loop<br>
+&nbsp;&nbsp;lock&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;lock&nbsp;for&nbsp;execture&nbsp;code&nbsp;in&nbsp;an&nbsp;atomic&nbsp;way<br>
+&nbsp;&nbsp;accumulator&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;a&nbsp;accumulator&nbsp;to&nbsp;store&nbsp;the&nbsp;number&nbsp;of&nbsp;run&nbsp;done<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;<br>
+None,&nbsp;Run&nbsp;algorithms&nbsp;until&nbsp;there&nbsp;is&nbsp;no&nbsp;one&nbsp;left,&nbsp;and&nbsp;write&nbsp;the&nbsp;results&nbsp;in&nbsp;the&nbsp;file(s)&nbsp;according&nbsp;to&nbsp;the&nbsp;formatting</span></dd></dl>
+ <dl><dt><a name="-selection"><strong>selection</strong></a>(population: list[knapsack.Sample], weights, values, max_weight)</dt><dd><span class="code">Select&nbsp;the&nbsp;2&nbsp;bests&nbsp;samples&nbsp;among&nbsp;the&nbsp;population<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;population&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;population<br>
+&nbsp;&nbsp;weights&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;weights&nbsp;of&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;values&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;values&nbsp;of&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;max_weight&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;capacity&nbsp;of&nbsp;the&nbsp;knapsack<br>
+&nbsp;<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+The&nbsp;2&nbsp;parents</span></dd></dl>
+ <dl><dt><a name="-test_already_done_david"><strong>test_already_done_david</strong></a>(dirname)</dt><dd><span class="code">Return&nbsp;0&nbsp;or&nbsp;1&nbsp;depending&nbsp;of&nbsp;either&nbsp;the&nbsp;directory&nbsp;exists&nbsp;(=the&nbsp;test&nbsp;of&nbsp;the&nbsp;distribution&nbsp;is&nbsp;done&nbsp;of&nbsp;not)<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;dirname&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;name&nbsp;of&nbsp;the&nbsp;directory</span></dd></dl>
+ <dl><dt><a name="-test_bnb_queue_monte_carlo"><strong>test_bnb_queue_monte_carlo</strong></a>(nb_tests)</dt><dd><span class="code">items=[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Item">Item</a>(7,&nbsp;3),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Item">Item</a>(5,&nbsp;2),&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Item">Item</a>(8,&nbsp;4),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Item">Item</a>(6,&nbsp;3),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Item">Item</a>(4,&nbsp;1),<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="#Item">Item</a>(9,&nbsp;5)<br>
+]</span></dd></dl>
+ <dl><dt><a name="-test_brut_force"><strong>test_brut_force</strong></a>(n=20, capacity=15)</dt><dd><span class="code">Test&nbsp;of&nbsp;Knapsack&nbsp;Brut&nbsp;Force<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Test&nbsp;the&nbsp;algorithm&nbsp;with&nbsp;a&nbsp;number&nbsp;of&nbsp;objects&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;List&nbsp;of&nbsp;execution&nbsp;times</span></dd></dl>
+ <dl><dt><a name="-test_genetics_knapsack_parameters"><strong>test_genetics_knapsack_parameters</strong></a>(items: list[knapsack.Item], max_capacity)</dt><dd><span class="code">Tests&nbsp;for&nbsp;the&nbsp;Genetic&nbsp;Knapsack<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;items&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;a&nbsp;list&nbsp;of&nbsp;Class&nbsp;<a href="#Item">Item</a>&nbsp;containing&nbsp;all&nbsp;the&nbsp;objects<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;the&nbsp;capacity&nbsp;of&nbsp;the&nbsp;Knapsack<br>
+&nbsp;<br>
+Compute<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Test&nbsp;the&nbsp;genetics&nbsp;Knapsack&nbsp;on&nbsp;diffents&nbsp;number&nbsp;of&nbsp;generation,&nbsp;initial&nbsp;and&nbsp;rates</span></dd></dl>
+ <dl><dt><a name="-time_complexity_ant"><strong>time_complexity_ant</strong></a>(n=200, capacity=50, distrib='uniform', weight_param={'min': 1, 'max': 20}, value_param={'min': 1, 'max': 50}, nb_exp=20, verbose=False)</dt><dd><span class="code">Test&nbsp;the&nbsp;empirical&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the&nbsp;<a href="#Ant">Ant</a>&nbsp;Colony&nbsp;algorithm&nbsp;for&nbsp;the&nbsp;Knapsack&nbsp;problem<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Test&nbsp;the&nbsp;algorithm&nbsp;with&nbsp;a&nbsp;number&nbsp;of&nbsp;objects&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;50}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Average&nbsp;execution&nbsp;times&nbsp;corresponding&nbsp;to&nbsp;each&nbsp;number&nbsp;of&nbsp;items</span></dd></dl>
+ <dl><dt><a name="-time_complexity_ant_graphe"><strong>time_complexity_ant_graphe</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;experimental&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the&nbsp;<a href="#Ant">Ant</a>&nbsp;Colony&nbsp;algorithm&nbsp;and&nbsp;compare&nbsp;it&nbsp;with&nbsp;the&nbsp;theoretical&nbsp;complexity</span></dd></dl>
+ <dl><dt><a name="-time_complexity_bnb"><strong>time_complexity_bnb</strong></a>(n=300, capacity=600, distrib='uniform', weight_param={'min': 1, 'max': 30}, value_param={'min': 1, 'max': 20}, nb_exp=5, verbose=False)</dt><dd><span class="code">Test&nbsp;the&nbsp;empirical&nbsp;time&nbsp;complexity&nbsp;of&nbsp;different&nbsp;Branch&nbsp;and&nbsp;Bound<br>
+algorithms&nbsp;for&nbsp;the&nbsp;Knapsack&nbsp;problem&nbsp;as&nbsp;the&nbsp;number&nbsp;of&nbsp;items&nbsp;varies<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Test&nbsp;the&nbsp;algorithm&nbsp;with&nbsp;a&nbsp;number&nbsp;of&nbsp;objects&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_exp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;number&nbsp;of&nbsp;experiments&nbsp;per&nbsp;parameters&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;tested&nbsp;numbers&nbsp;of&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Average&nbsp;execution&nbsp;times&nbsp;for&nbsp;each&nbsp;B&amp;B&nbsp;variant<br>
+&nbsp;&nbsp;&nbsp;&nbsp;std_times&nbsp;&nbsp;&nbsp;:&nbsp;Standard&nbsp;deviation&nbsp;of&nbsp;execution&nbsp;times&nbsp;for&nbsp;each&nbsp;B&amp;B&nbsp;variant</span></dd></dl>
+ <dl><dt><a name="-time_complexity_bnb_graphe"><strong>time_complexity_bnb_graphe</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;experimental&nbsp;time&nbsp;complexity&nbsp;of&nbsp;Branch&nbsp;and&nbsp;Bound&nbsp;algorithms<br>
+and&nbsp;compare&nbsp;with&nbsp;theoretical&nbsp;complexity&nbsp;(O(2^n))&nbsp;for&nbsp;varying&nbsp;number&nbsp;of&nbsp;items</span></dd></dl>
+ <dl><dt><a name="-time_complexity_brut_force"><strong>time_complexity_brut_force</strong></a>(n=20, capacity=15, distrib='uniform', weight_param={'min': 1, 'max': 5}, value_param={'min': 1, 'max': 20}, verbose=False)</dt><dd><span class="code">Test&nbsp;for&nbsp;time&nbsp;complexity&nbsp;of&nbsp;Brut&nbsp;Force&nbsp;Knapsack<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Test&nbsp;the&nbsp;algorithm&nbsp;with&nbsp;a&nbsp;number&nbsp;of&nbsp;objects&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;from&nbsp;1&nbsp;to&nbsp;n&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;List&nbsp;of&nbsp;execution&nbsp;times&nbsp;for&nbsp;each&nbsp;test</span></dd></dl>
+ <dl><dt><a name="-time_complexity_brut_force_graphe"><strong>time_complexity_brut_force_graphe</strong></a>()</dt><dd><span class="code">=Plot&nbsp;the&nbsp;time&nbsp;complexity&nbsp;results&nbsp;of&nbsp;the&nbsp;Brute&nbsp;Force&nbsp;Knapsack&nbsp;test:<br>
+&nbsp;&nbsp;-&nbsp;Experimental&nbsp;execution&nbsp;time<br>
+&nbsp;&nbsp;-&nbsp;Theoretical&nbsp;complexity:&nbsp;Θ(2^n)<br>
+The&nbsp;theoretical&nbsp;curve&nbsp;is&nbsp;scaled&nbsp;to&nbsp;visually&nbsp;match&nbsp;the&nbsp;magnitude<br>
+of&nbsp;the&nbsp;experimental&nbsp;curve.</span></dd></dl>
+ <dl><dt><a name="-time_complexity_dp_bottom_up_1"><strong>time_complexity_dp_bottom_up_1</strong></a>(n=50, capacity=15, distrib='uniform', weight_param={'min': 1, 'max': 5}, value_param={'min': 1, 'max': 20}, nb_exp=200, verbose=False)</dt><dd><span class="code">Experimental&nbsp;evaluation&nbsp;of&nbsp;the&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the<br>
+Bottom-Up&nbsp;Dynamic&nbsp;Programming&nbsp;approach&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem<br>
+&nbsp;<br>
+This&nbsp;experiment&nbsp;studies&nbsp;the&nbsp;impact&nbsp;of&nbsp;the&nbsp;number&nbsp;of&nbsp;items<br>
+while&nbsp;keeping&nbsp;the&nbsp;knapsack&nbsp;capacity&nbsp;fixed<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Test&nbsp;the&nbsp;algorithm&nbsp;with&nbsp;a&nbsp;number&nbsp;of&nbsp;objects&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_exp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;number&nbsp;of&nbsp;experiments&nbsp;per&nbsp;parameters&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Execution&nbsp;times</span></dd></dl>
+ <dl><dt><a name="-time_complexity_dp_bottom_up_1_graphe"><strong>time_complexity_dp_bottom_up_1_graphe</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;experimental&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the&nbsp;Bottom-Up<br>
+Dynamic&nbsp;Programming&nbsp;algorithm&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem<br>
+and&nbsp;compare&nbsp;it&nbsp;with&nbsp;the&nbsp;theoretical&nbsp;complexity<br>
+&nbsp;<br>
+The&nbsp;number&nbsp;of&nbsp;items&nbsp;varies&nbsp;while&nbsp;the&nbsp;knapsack&nbsp;capacity&nbsp;is&nbsp;fixed</span></dd></dl>
+ <dl><dt><a name="-time_complexity_dp_c"><strong>time_complexity_dp_c</strong></a>(n=50, capacity=15, distrib='uniform', weight_param={'min': 1, 'max': 5}, value_param={'min': 1, 'max': 20}, nb_exp=200, verbose=False)</dt><dd><span class="code">Compare&nbsp;the&nbsp;experimental&nbsp;time&nbsp;complexity&nbsp;of&nbsp;Bottom-Up&nbsp;and&nbsp;Top-Down<br>
+Dynamic&nbsp;Programming&nbsp;approaches&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem<br>
+&nbsp;<br>
+This&nbsp;experiment&nbsp;varies&nbsp;the&nbsp;number&nbsp;of&nbsp;items&nbsp;while&nbsp;keeping&nbsp;the&nbsp;capacity&nbsp;fixed<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Test&nbsp;the&nbsp;algorithm&nbsp;with&nbsp;a&nbsp;number&nbsp;of&nbsp;objects&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_exp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;number&nbsp;of&nbsp;experiments&nbsp;per&nbsp;parameters&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;tested&nbsp;numbers&nbsp;of&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times_1&nbsp;:&nbsp;Mean&nbsp;execution&nbsp;times&nbsp;for&nbsp;Bottom-Up&nbsp;DP<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times_2&nbsp;:&nbsp;Mean&nbsp;execution&nbsp;times&nbsp;for&nbsp;Top-Down&nbsp;DP</span></dd></dl>
+ <dl><dt><a name="-time_complexity_dp_graphe_c"><strong>time_complexity_dp_graphe_c</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;comparison&nbsp;of&nbsp;Bottom-Up&nbsp;and&nbsp;Top-Down&nbsp;DP&nbsp;execution&nbsp;times<br>
+for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem&nbsp;as&nbsp;a&nbsp;function&nbsp;of&nbsp;the&nbsp;number&nbsp;of&nbsp;items<br>
+&nbsp;<br>
+Includes&nbsp;a&nbsp;scaled&nbsp;theoretical&nbsp;complexity:<br>
+-&nbsp;Worst&nbsp;case&nbsp;:&nbsp;O(nC)<br>
+-&nbsp;Best&nbsp;case&nbsp;:&nbsp;Omega(n)</span></dd></dl>
+ <dl><dt><a name="-time_complexity_dp_top_down_1"><strong>time_complexity_dp_top_down_1</strong></a>(n=50, capacity=15, distrib='uniform', weight_param={'min': 1, 'max': 30}, value_param={'min': 1, 'max': 20}, nb_exp=200, verbose=False)</dt><dd><span class="code">Experimental&nbsp;evaluation&nbsp;of&nbsp;the&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the<br>
+Top-Down&nbsp;Dynamic&nbsp;Programming&nbsp;approach&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem<br>
+&nbsp;<br>
+The&nbsp;experiment&nbsp;studies&nbsp;the&nbsp;impact&nbsp;of&nbsp;the&nbsp;number&nbsp;of&nbsp;items&nbsp;while<br>
+keeping&nbsp;the&nbsp;knapsack&nbsp;capacity&nbsp;fixed<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Maximum&nbsp;number&nbsp;of&nbsp;items&nbsp;tested&nbsp;(from&nbsp;1&nbsp;to&nbsp;n)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_exp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;number&nbsp;of&nbsp;experiments&nbsp;per&nbsp;parameters&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Execution&nbsp;times</span></dd></dl>
+ <dl><dt><a name="-time_complexity_dp_top_down_1_graphe_v2"><strong>time_complexity_dp_top_down_1_graphe_v2</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;experimental&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the&nbsp;Top-Down<br>
+Dynamic&nbsp;Programming&nbsp;solution&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem,<br>
+and&nbsp;compare&nbsp;it&nbsp;with&nbsp;theoretical&nbsp;best&nbsp;and&nbsp;worst&nbsp;case&nbsp;bounds<br>
+The&nbsp;number&nbsp;of&nbsp;items&nbsp;varies,&nbsp;while&nbsp;the&nbsp;capacity&nbsp;remains&nbsp;fixed</span></dd></dl>
+ <dl><dt><a name="-time_complexity_dp_top_down_2"><strong>time_complexity_dp_top_down_2</strong></a>(n=20, capacity=50, distrib='uniform', weight_param={'min': 1, 'max': 30}, value_param={'min': 1, 'max': 20}, nb_exp=200, verbose=False)</dt><dd><span class="code">Experimental&nbsp;evaluation&nbsp;of&nbsp;the&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the<br>
+Top-Down&nbsp;Dynamic&nbsp;Programming&nbsp;approach&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem<br>
+&nbsp;<br>
+This&nbsp;experiment&nbsp;studies&nbsp;the&nbsp;impact&nbsp;of&nbsp;the&nbsp;knapsack&nbsp;capacity<br>
+while&nbsp;keeping&nbsp;the&nbsp;number&nbsp;of&nbsp;items&nbsp;fixed<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Fixed&nbsp;number&nbsp;of&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Maximum&nbsp;knapsack&nbsp;capacity&nbsp;tested<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_exp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;number&nbsp;of&nbsp;experiments&nbsp;per&nbsp;parameters&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;If&nbsp;True,&nbsp;prints&nbsp;intermediate&nbsp;execution&nbsp;times&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;tested&nbsp;capacity&nbsp;values<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Mean&nbsp;execution&nbsp;time&nbsp;for&nbsp;each&nbsp;capacity</span></dd></dl>
+ <dl><dt><a name="-time_complexity_dp_top_down_2_graphe_v2"><strong>time_complexity_dp_top_down_2_graphe_v2</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;experimental&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the&nbsp;Top-Down<br>
+Dynamic&nbsp;Programming&nbsp;algorithm&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem<br>
+as&nbsp;a&nbsp;function&nbsp;of&nbsp;the&nbsp;knapsack&nbsp;capacity<br>
+&nbsp;<br>
+The&nbsp;experimental&nbsp;curve&nbsp;is&nbsp;compared&nbsp;with&nbsp;theoretical<br>
+best&nbsp;and&nbsp;worstcase&nbsp;complexity&nbsp;bounds</span></dd></dl>
+ <dl><dt><a name="-time_complexity_fractional"><strong>time_complexity_fractional</strong></a>(n=200, capacity=20, distrib='uniform', weight_param={'min': 1, 'max': 15}, value_param={'min': 1, 'max': 20}, nb_exp=1000, verbose=False)</dt><dd><span class="code">Test&nbsp;time&nbsp;complexity&nbsp;of&nbsp;Fractional&nbsp;Knapsack&nbsp;<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Test&nbsp;the&nbsp;algorithm&nbsp;with&nbsp;a&nbsp;number&nbsp;of&nbsp;objects&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Execution&nbsp;times<br>
+&nbsp;&nbsp;&nbsp;&nbsp;std_times&nbsp;&nbsp;&nbsp;:&nbsp;standard&nbsp;deviation&nbsp;times</span></dd></dl>
+ <dl><dt><a name="-time_complexity_fractional_graphe"><strong>time_complexity_fractional_graphe</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the&nbsp;Fractional&nbsp;Knapsack&nbsp;algorithm&nbsp;:<br>
+&nbsp;&nbsp;-&nbsp;Experimental&nbsp;execution&nbsp;times<br>
+&nbsp;&nbsp;-&nbsp;Theoretical&nbsp;time&nbsp;complexity&nbsp;theta(n&nbsp;log&nbsp;n)<br>
+&nbsp;&nbsp;-&nbsp;Standard&nbsp;deviation&nbsp;of&nbsp;execution&nbsp;time<br>
+Fractional&nbsp;knapsack&nbsp;runs&nbsp;in&nbsp;O(n&nbsp;log&nbsp;n)&nbsp;due&nbsp;to&nbsp;sorting&nbsp;by&nbsp;value/weight&nbsp;ratio</span></dd></dl>
+ <dl><dt><a name="-time_complexity_genetic"><strong>time_complexity_genetic</strong></a>(n=50, capacity=15, distrib='uniform', weight_param={'min': 1, 'max': 30}, value_param={'min': 1, 'max': 20}, nb_exp=200, verbose=False)</dt><dd><span class="code">Experimental&nbsp;evaluation&nbsp;of&nbsp;the&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the<br>
+Genetic&nbsp;Programming&nbsp;approach&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem<br>
+&nbsp;<br>
+The&nbsp;experiment&nbsp;studies&nbsp;the&nbsp;impact&nbsp;of&nbsp;the&nbsp;number&nbsp;of&nbsp;items&nbsp;while<br>
+keeping&nbsp;the&nbsp;knapsack&nbsp;capacity&nbsp;fixed<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Maximum&nbsp;number&nbsp;of&nbsp;items&nbsp;tested&nbsp;(from&nbsp;1&nbsp;to&nbsp;n)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_exp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;number&nbsp;of&nbsp;experiments&nbsp;per&nbsp;parameters&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Execution&nbsp;times</span></dd></dl>
+ <dl><dt><a name="-time_complexity_genetic_graph"><strong>time_complexity_genetic_graph</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;experimental&nbsp;time&nbsp;complexity&nbsp;of&nbsp;the&nbsp;Genetic&nbsp;Programming&nbsp;solution&nbsp;for&nbsp;the&nbsp;0/1&nbsp;Knapsack&nbsp;problem,<br>
+and&nbsp;compare&nbsp;it&nbsp;with&nbsp;theoretical&nbsp;best&nbsp;and&nbsp;worst&nbsp;case&nbsp;bounds<br>
+The&nbsp;number&nbsp;of&nbsp;items&nbsp;varies,&nbsp;while&nbsp;the&nbsp;capacity&nbsp;remains&nbsp;fixed</span></dd></dl>
+ <dl><dt><a name="-time_complexity_greedy"><strong>time_complexity_greedy</strong></a>(n=50, capacity=15, distrib='uniform', weight_param={'min': 1, 'max': 30}, value_param={'min': 1, 'max': 20}, nb_exp=200, verbose=False)</dt><dd><span class="code">Test&nbsp;for&nbsp;time&nbsp;complexity&nbsp;of&nbsp;Knapsack&nbsp;greedy&nbsp;0/1<br>
+-&gt;&nbsp;Variation&nbsp;of&nbsp;the&nbsp;number&nbsp;of&nbsp;items<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Test&nbsp;the&nbsp;algorithm&nbsp;with&nbsp;a&nbsp;number&nbsp;of&nbsp;objects&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_exp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;number&nbsp;of&nbsp;experiments&nbsp;per&nbsp;parameters&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Mean&nbsp;execution&nbsp;times&nbsp;for&nbsp;each&nbsp;greedy&nbsp;strategy<br>
+&nbsp;&nbsp;&nbsp;&nbsp;std_times&nbsp;&nbsp;&nbsp;:&nbsp;standard&nbsp;deviation&nbsp;times</span></dd></dl>
+ <dl><dt><a name="-time_complexity_greedy_graphe"><strong>time_complexity_greedy_graphe</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;graphe&nbsp;of&nbsp;Test&nbsp;for&nbsp;time&nbsp;complexity&nbsp;<br>
+of&nbsp;Knapsack&nbsp;greedy&nbsp;0/1&nbsp;<br>
+and&nbsp;the&nbsp;theoritical&nbsp;time&nbsp;complexity&nbsp;<br>
+-&gt;&nbsp;Variation&nbsp;of&nbsp;the&nbsp;number&nbsp;of&nbsp;items</span></dd></dl>
+ <dl><dt><a name="-time_complexity_randomized"><strong>time_complexity_randomized</strong></a>(n=80, capacity=15, distrib='uniform', weight_param={'min': 1, 'max': 15}, value_param={'min': 1, 'max': 20}, nb_exp=200, verbose=False)</dt><dd><span class="code">Test&nbsp;for&nbsp;time&nbsp;complexity&nbsp;of&nbsp;randomized&nbsp;Knapsack&nbsp;<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Maximum&nbsp;number&nbsp;of&nbsp;items.&nbsp;Tests&nbsp;are&nbsp;run&nbsp;for&nbsp;1,&nbsp;11,&nbsp;21,&nbsp;...,&nbsp;n*10&nbsp;items<br>
+&nbsp;&nbsp;&nbsp;&nbsp;capacity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Capacity&nbsp;of&nbsp;the&nbsp;Knapsack&nbsp;(fixed)&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;distrib&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Name&nbsp;of&nbsp;the&nbsp;random&nbsp;distribution&nbsp;(by&nbsp;default&nbsp;:&nbsp;uniform)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;weight_param&nbsp;:&nbsp;Interval&nbsp;of&nbsp;weights,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;5}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;value_param&nbsp;&nbsp;:&nbsp;Interval&nbsp;of&nbsp;values,&nbsp;by&nbsp;default&nbsp;{"min":&nbsp;1,&nbsp;"max":&nbsp;20}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;Prints&nbsp;the&nbsp;steps&nbsp;&nbsp;(by&nbsp;default&nbsp;:&nbsp;False)<br>
+&nbsp;<br>
+Returns<br>
+-------<br>
+&nbsp;&nbsp;&nbsp;&nbsp;nb_of_items&nbsp;:&nbsp;List&nbsp;of&nbsp;integers&nbsp;between&nbsp;1&nbsp;and&nbsp;n&nbsp;inclusive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;exec_times&nbsp;&nbsp;:&nbsp;Execution&nbsp;times<br>
+&nbsp;&nbsp;&nbsp;&nbsp;std_times&nbsp;&nbsp;&nbsp;:&nbsp;standard&nbsp;deviation&nbsp;times</span></dd></dl>
+ <dl><dt><a name="-time_complexity_randomized_graphe"><strong>time_complexity_randomized_graphe</strong></a>()</dt><dd><span class="code">Plot&nbsp;the&nbsp;time&nbsp;complexity&nbsp;graph&nbsp;for&nbsp;the&nbsp;randomized&nbsp;knapsack&nbsp;algorithm&nbsp;:<br>
+&nbsp;&nbsp;-&nbsp;Mean&nbsp;execution&nbsp;time&nbsp;(experimental)<br>
+&nbsp;&nbsp;-&nbsp;Theoretical&nbsp;time&nbsp;complexity&nbsp;theta(n)<br>
+&nbsp;&nbsp;-&nbsp;Standard&nbsp;deviation&nbsp;of&nbsp;execution&nbsp;time<br>
+The&nbsp;theoretical&nbsp;curve&nbsp;is&nbsp;scaled&nbsp;to&nbsp;visually&nbsp;match&nbsp;the&nbsp;magnitude&nbsp;of&nbsp;the&nbsp;empirical&nbsp;results</span></dd></dl>
+ <dl><dt><a name="-time_gap"><strong>time_gap</strong></a>(solution_time, optimal_empirical_time)</dt></dl>
+ <dl><dt><a name="-upper_bound"><strong>upper_bound</strong></a>(node, items, capacity)</dt><dd><span class="code">#&nbsp;%%<br>
+#too&nbsp;optimistic&nbsp;upper&nbsp;bound</span></dd></dl>
+ <dl><dt><a name="-value_gap"><strong>value_gap</strong></a>(solution_value, optimal_value)</dt><dd><span class="code">The&nbsp;gap&nbsp;highlight&nbsp;the&nbsp;loss&nbsp;(delta&nbsp;in&nbsp;performance/cost)&nbsp;in&nbsp;percentage&nbsp;compared&nbsp;to&nbsp;the&nbsp;optimal&nbsp;solution<br>
+as&nbsp;to&nbsp;8&nbsp;means&nbsp;that&nbsp;my&nbsp;solution&nbsp;costed&nbsp;me&nbsp;8%&nbsp;more&nbsp;than&nbsp;the&nbsp;optimal&nbsp;or&nbsp;is&nbsp;8%&nbsp;less&nbsp;performant&nbsp;than&nbsp;the&nbsp;optimal</span></dd></dl>
+ <dl><dt><a name="-write_header"><strong>write_header</strong></a>(filename)</dt><dd><span class="code">Function&nbsp;that&nbsp;write&nbsp;the&nbsp;header&nbsp;of&nbsp;the&nbsp;csv&nbsp;file&nbsp;depending&nbsp;of&nbsp;the&nbsp;values"<br>
+&nbsp;<br>
+Conditions<br>
+----------<br>
+The&nbsp;class&nbsp;variable&nbsp;formatting&nbsp;print_nb_nodes_explored,&nbsp;print_nb_objects&nbsp;and&nbsp;print_lists&nbsp;are&nbsp;already&nbsp;set&nbsp;correcly<br>
+&nbsp;<br>
+Parameters<br>
+----------<br>
+&nbsp;&nbsp;filename&nbsp;&nbsp;:&nbsp;the&nbsp;name&nbsp;of&nbsp;the&nbsp;file</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>ui_container</strong> = Column()</td></tr></table>
+</body></html>

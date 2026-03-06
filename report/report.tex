@@ -1,0 +1,1024 @@
+%%%%%%%% ICML 2025 EXAMPLE LATEX SUBMISSION FILE %%%%%%%%%%%%%%%%%
+\documentclass[10pt]{article}
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs} % for professional tables
+
+\usepackage{hyperref}
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use the following line for the initial blind version submitted for review:
+% \usepackage{icml2025}
+
+% If accepted, instead use the following line for the camera-ready submission:
+\usepackage[accepted]{icml2025}
+
+% For theorems and such
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+% if you use cleveref..
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+
+% The \icmltitle you define below is probably too long as a header.
+% Therefore, a short form for the running title is supplied here:
+\icmltitlerunning{Study of the knapsack 0/1 problem}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Study of the knapsack problem}
+
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{David NGUYEN}{}
+\icmlauthor{Sahra ZEGHOUDI}{}
+\icmlauthor{Théo COURT}{}
+\icmlauthor{Thomas DECALUWE}{}
+\end{icmlauthorlist}
+
+\icmlkeywords{Advanced Algorithmic, Knapsack, AmauryTheBest, GomezTheGoat, ICML}
+
+\vskip 0.3in
+]
+
+\begin{abstract}
+The 0/1 Knapsack is a classic problem of constraint optimisation.
+We compare a diverse set of algorithms, including greedy heuristics, branch-and-bound, dynamic programming, brute force, randomized methods, ant colony optimization, and genetic programming. 
+We analyse the theoretical and empirical time complexity, then evaluate efficiency through the Pareto frontier, defined as the trade-off between speed and solution quality under the assumption of equal importance. 
+We do not deal with fractional knapsack here, but we use it as a time reference since it is a relaxed version of 0/1 knapsack. 
+We also exclude brute force in most cases due to its exponential cost.
+Experiments are done on benchmark datasets (Pisinger and OR-Library) and generated data mixing uniform and normal distributions. 
+The results highlight how the specificity of an instance outlines the strengths and weaknesses of the algorithms.
+Finally we show how the knapsack can be used as a powerful tool for resource allocation on a medical problem, where the answer is far from obvious.
+\end{abstract}
+
+\section{Introduction}
+The 0/1 knapsack is easy to explain but hard to solve, so it serves as a classic test for optimisation methods. Each item is either taken or left, and the number of possible choices grows very fast. This leads to many different ways of tackling it, from greedy rules to exact search and metaheuristics. By comparing these approaches, we show how they balance speed and solution quality
+
+\section{Problem Definition}
+We study the \textbf{0/1 Knapsack problem} \cite{knapsack}. 
+Given a set of $n$ items, each with a value $v_i$ and a weight $w_i$, the objective is to select a subset of items that maximizes the total value $ \sum_{i=1}^{n} v_i x_i $ with respect to the constraint $ \sum_{i=1}^{n} w_i x_i \leq C, $ where $C$ is the knapsack capacity and $x_i \in \{0,1\}$ indicates whether item $i$ is chosen. 
+This NP-hard problem \cite{npHardKnapsack} serves as a benchmark for evaluating optimization algorithms and models many real-world tasks such as resource allocation, portfolio selection, and budget planning.
+
+\section{Algorithm definition}
+We study the following set of algorithms :
+\begin{itemize}
+\small
+    \item Brute force shortened \cite{bf} to \textbf{BF},
+    \item Genetic programming \cite{genetic} shortened to \textbf{GP},
+    \item Randomized approach \cite{random} shortened to \textbf{RA},
+    \item Ant colony optimization \cite{aco} shortened to \textbf{ACO}
+    \item Greedy heuristics (value, weight, ratio 0/1, ratio fractional) \cite{greedy}shortened to \textbf{GV, GW, GR01, GRF}
+    \item Branch \& bound \cite{bab} (Depth First Search, Monte Carlo, Priority queue) shortened to \textbf{DFS, MC, PQ}
+    \item Dynamic programming \cite{dynprog} (bottom-up, top-down, Fully Polynomial Time Approximation Scheme \cite{fptas}) shortened to \textbf{BU, TD, FPTAS}
+\end{itemize}
+Because of a limited number of pages, when there are not enough space we refer to the algorithms by their shortened names.
+
+Note that, for all algorithms that uses a division by weight, if we see a 0-valued one we smooth it to $1e^{-8}$.
+We work on uniformly distributed data and each algorithm is run under fixed parameters, these are the following :
+
+Moreover, our goal is not to reexplain the algorithms seen in class. 
+So, you will only see the pseudo code of the approaches not seen.
+These are the following :
+
+\begin{algorithm}[H]
+   \caption{Greedy by ratio on fractional knapsack}
+\begin{algorithmic}
+   \STATE Sort items by value/weight ratio
+   \STATE total\_value $\gets 0$, capacity\_left $\gets C$
+   \FOR{each item in order}
+      \STATE Take whole item if it fits, else take fraction
+      \STATE Update total\_value and capacity\_left
+   \ENDFOR
+   \STATE \textbf{return} selected items, total\_value
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+   \caption{Brute Force for 0/1 Knapsack}
+\begin{algorithmic}
+   \STATE \textbf{Input:} items with $(value, weight)$, capacity $C$
+   \STATE \textbf{Output:} subset of items with maximum total value
+   \STATE best\_value $\gets 0$, best\_solutions $\gets \emptyset$
+   \FOR{each subset $S$ of items}
+      \STATE $W \gets$ sum of weights in $S$, $V \gets$ sum of values in $S$
+      \IF{$W \leq C$ and $V >$ best\_value}
+         \STATE best\_value $\gets V$, best\_solutions $\gets \{S\}$
+      \ELSIF{$W \leq C$ and $V =$ best\_value}
+         \STATE add $S$ to best\_solutions
+      \ENDIF
+   \ENDFOR
+   \STATE \textbf{return} best\_solutions
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+   \caption{FPTAS for 0/1 Knapsack}
+\begin{algorithmic}
+   \STATE \textbf{Input:} items with $(value, weight)$, capacity $C$, precision $\epsilon$
+   \STATE \textbf{Output:} approximate best subset
+   \STATE Compute $n$, values, and weights
+   \STATE Let $k \gets (\epsilon \cdot \max(value)) / n$
+   \STATE Scale values: $scaled\_v \gets \lfloor value / k \rfloor$
+   \STATE Build new items with $(scaled\_v, weight)$
+   \STATE Call top‑down DP on new items with capacity $C$
+   \STATE Rescale selected items’ values by multiplying with $k$
+   \STATE \textbf{return} selected items, total value, capacity left
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+   \caption{Ant Colony Optimization for 0/1 Knapsack}
+\begin{algorithmic}
+   \STATE \textbf{Input:} items with $(value, weight)$, capacity $C$, parameters $\alpha,\beta$, evaporation
+   \STATE \textbf{Output:} best subset maximizing total value
+   \STATE Initialize pheromones (equal for all items)
+   \STATE Compute heuristics (value/weight ratio)
+   \STATE best\_value $\gets 0$, best\_solution $\gets \emptyset$
+   \FOR{each iteration}
+      \FOR{each ant}
+         \STATE Build solution by selecting items probabilistically (pheromone$^\alpha$ $\cdot$ heuristic$^\beta$)
+         \STATE If solution feasible and better: update best\_solution
+      \ENDFOR
+      \STATE Evaporate pheromones
+      \STATE Deposit pheromones proportional to solution quality
+   \ENDFOR
+   \STATE \textbf{return} best\_solution, best\_value
+\end{algorithmic}
+\end{algorithm}
+
+%\begin{algorithm}[H]
+%   \caption{Genetic Algorithm for 0/1 Knapsack}
+%\begin{algorithmic}
+%   \STATE Generate initial population of random bit strings
+%   \FOR{each generation}
+%      \STATE Select parents with best fitness
+%      \STATE With probability: reproduce, crossover, or mutate
+%      \STATE Repair children if overweight
+%      \STATE Form next generation
+%   \ENDFOR
+%   \STATE Return best solution from final population
+%\end{algorithmic}
+%\end{algorithm}
+\begin{algorithm}[tb]
+   \caption{Genetic Algorithm for 0/1 Knapsack}
+\begin{algorithmic}
+   \STATE \textbf{Input:} items $(value, weight)$, capacity $C$, population size $P$, generations $G$
+   \STATE Initialize population of $P$ random bit strings
+   \STATE Repair invalid samples (remove items until feasible)
+   \FOR{generation $=1$ to $G$}
+      \STATE Select parents based on fitness
+      \STATE With prob.\ reproduction: copy parents
+      \STATE Else with prob.\ crossover: exchange bits to create children
+      \STATE Mutate children (flip bits with small prob.)
+      \STATE Repair children if overweight
+      \STATE Form new population, keep best solutions
+   \ENDFOR
+   \STATE \textbf{return} fittest solution, total value
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+   \caption{Randomized Approach for 0/1 Knapsack}
+\begin{algorithmic}
+   \STATE \textbf{Input:} items with $(value, weight)$, capacity $C$
+   \STATE \textbf{Output:} subset of items selected randomly within capacity
+   \STATE Shuffle the list of items
+   \STATE Initialize capacity\_left $\gets C$, total\_value $\gets 0$, selected $\gets \emptyset$
+   \STATE $i \gets 0$
+   \WHILE{capacity\_left $> 0$ and $i <$ number of items}
+      \STATE Take item $i$ from shuffled list
+      \IF{its weight $\leq$ capacity\_left}
+         \STATE Add item to selected
+         \STATE Increase total\_value by item value
+         \STATE Decrease capacity\_left by item weight
+      \ENDIF
+      \STATE $i \gets i + 1$
+   \ENDWHILE
+   \STATE \textbf{return} selected items, total\_value, capacity\_left
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+   \caption{Branch and Bound with MC for Knapsack}
+\begin{algorithmic}
+   \STATE Sort items by value/weight ratio
+   \STATE Initialize priority queue with root node
+   \STATE best\_value $\gets 0$, best\_solution $\gets \emptyset$
+   \WHILE{queue not empty}
+      \STATE Take node with highest bound
+      \STATE If bound $\leq$ best\_value: skip
+      \STATE If last item: update best if feasible
+      \STATE Else: use Monte Carlo to decide (skip, take, or both)
+      \STATE Generate child nodes accordingly, add if promising
+   \ENDWHILE
+   \STATE \textbf{return} best\_solution, best\_value
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+   \caption{Branch and Bound with PQ for 0/1 Knapsack}
+\begin{algorithmic}
+   \STATE \textbf{Input:} items with $(value, weight)$, capacity $C$
+   \STATE \textbf{Output:} best subset maximizing total value
+   \STATE Sort items by value/weight ratio
+   \STATE Initialize priority queue with root node
+   \STATE best\_value $\gets 0$, best\_solution $\gets \emptyset$
+   \WHILE{queue not empty}
+      \STATE Take node with highest bound
+      \STATE If bound $\leq$ best\_value: skip
+      \STATE If last item: update best if feasible
+      \STATE Else: branch into two children (skip or take item)
+      \STATE Add children to queue if bound $>$ best\_value
+   \ENDWHILE
+   \STATE \textbf{return} best\_solution, best\_value
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+   \caption{Branch and Bound (DFS) for 0/1 Knapsack}
+\begin{algorithmic}
+   \STATE \textbf{Input:} items with $(value, weight)$, capacity $C$
+   \STATE \textbf{Output:} best subset maximizing total value
+   \STATE Sort items by value/weight ratio
+   \STATE Initialize stack with root node, best\_value $\gets 0$, best\_solution $\gets \emptyset$
+   \WHILE{stack not empty}
+      \STATE Pop current node
+      \IF{upper\_bound(current) $\leq$ best\_value} \STATE continue \ENDIF
+      \IF{last item} \STATE update best if feasible \STATE continue \ENDIF
+      \STATE Branch: create child without item, push if bound $>$ best\_value
+      \STATE Branch: create child with item (if fits), update best, push if bound $>$ best\_value
+   \ENDWHILE
+   \STATE \textbf{return} best\_solution, best\_value
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Setup}
+\begin{itemize}
+\small
+    \item \textbf{BF} :  Weights $\in [1; 5]$, Values $\in [1; 20]$, Capacity = 15
+    \item \textbf{GP} :  Weights $\in [1; 30]$, Values $\in [1; 30]$, Capacity = 15, nb objects = 75, Reproduction rate = 0.5, crossover rate = 0.8, mutation rate = 0.03, nb initial = 5
+    \item \textbf{RA} : Weights $\in [1; 15]$, Values $\in [1; 20]$, Capacity = 15, Averaged over 200 tests.
+    \item \textbf{ACO} : Weights $\in [1; 20]$, Values $\in [1, 50]$, Capacity = 50, Averaged over 20 tests.
+    \item \textbf{GV, GW, GR01} : Weights $\in [1; 30]$, Values $\in [1; 20]$, Capacity = 15, Averaged over 200 tests.
+    \item \textbf{GRF} : Weights $\in [1; 15]$, Values $\in [1; 20]$, Capacity = 20, Averaged over 100 tests.
+    \item \textbf{DF, PQ} : Weights $\in [1; 30]$, Values $\in [1; 20]$, Capacity = 600, Averaged over = 5 tests.
+    \item \textbf{MC} : Weights $\in [1; 30]$, Values $\in [1; 20]$, Capacity = 600, Average over 5 tests
+    \item \textbf{BU, TD} : Weights $\in [1; 30]$, Values $\in [1; 20]$, Capacity = 15, Averaged over 200 tests.
+\end{itemize}
+ 
+To evaluate our algorithms we use :
+
+$$ \text{(1) TimeGap}(AL) = \frac{T(AL) - T_{ref}}{T_{ref}} * 100$$ with $T(AL)$ the execution time of algorithm $AL$ and $T_{ref}$ the time reference chosen.
+$$ \text{(2) ValueGap}(AL) = \frac{V_{opt} - V(AL)}{V_{opt}} * 100$$ with $V(AL)$ the value of the solution given by algorithm $AL$ and  $V_{opt}$ the optimal solution value.
+
+On the one hand, we use a time gap between the execution time of one algorithm and a time reference. 
+We chose the execution time of GRF as a reference. 
+We do so, because there are no algorithm available on 0/1 knapsack which is both optimal in complexity and quality.
+
+To understand the metric : 
+\begin{itemize}
+\small
+    \item high positive time gap : algorithm is slower than the reference.
+    \item high negative time gap : algorithm is faster than the reference.
+\end{itemize}
+
+On the other hand, we use a value gap between the solution of one algorithm and either the given optimal value or the solution value of GRF.
+In both case we are doing a gap with an upper bound. 
+Therefore, unlike the time gap, we can only get positive gap, either close or far to 0\%.
+
+To understand the metric :
+\begin{itemize}
+\small
+    \item value gap close to 0\%: algorithm has a good quality solution that is close or is optimal
+    \item value gap far from 0\% : algorithm has a worse quality solution, that cost the user ValueGap\% of quality loss.
+\end{itemize}
+
+Last but not least, we make use of the Pareto frontier as a way of showing efficiency, defined as the trade off between speed and quality.
+In our analysis, we only consider the case where time and quality are equally important. 
+We do not go over the case where someone would rather wait longer for a better answer (quality has more weight) or the case where someone would rather wait less time and is fine with a kind of okay answer (time has more weight).
+
+The Pareto frontier, is a way of comparing different trade-offs. 
+We are talking in terms of dominated and non-dominated algorithms.
+For example : if algorithm A is both slower and has a worse quality solution than algorithm B, thus B dominate A.
+
+Then, we check this condition for all algorithms and those that are not dominated by anyone are linked together with a line.
+Finally, if an algorithm is in said line, it means that in terms of trade off between time and quality, under the assumption that they are equally important, it is optimal.
+
+Note that, whether it is on benchmarks or our generated dataset, if there are more than 20 items, we do not run the BF algorithm as it takes too much time.
+
+\subsection{Pisinger}
+There are 3 different benchmarks. 
+For each one a 100 items and 500 items instance.
+\begin{itemize}
+\small
+     \item ps1\_100, ps1\_500 : heterogenous with favorable outliers (valuable and relatively light)
+     \item ps2\_100, ps2\_500 : heterogenous with unfavorable outliers (worthless and relatively heavy)
+     \item ps3\_100, ps3\_500 : uniform with high positive correlation between values and weights.
+\end{itemize}
+     
+\subsection{OR-library}
+In the OR-library, there are lots of multi-constrained knapsack problems. 
+We only study 1-constrained instances.
+So for each instance, we only apply 1 constraint instead of all.
+Because of this choice, we cannot use the optimal value given by the benchmark, as it holds only when all constraints are applied.
+Therefore, we use an empirical reference : max value given by the \textbf{GRF} algorithm.
+There are 3 instances, each one seen on 2 different constraints.
+\begin{itemize}
+\small
+     \item os1\_c1 : Items = 6, Capacity = 20, widespread values \& close weights;
+     \item os1\_c2 : Items = 6, Capacity = 24, different items with same weight;
+     \item os2\_c1 : Items = 15, Capacity = 130, lots of light items;
+     \item os2\_c2 : Items = 15, Capacity = 205, 1 highly valuable item;
+     \item os3\_c1 : Items = 39, Capacity = 600, spread values \& uneven weights 0-valued;
+     \item os3\_c2 : Items = 39, Capacity = 500, weights are heterogenous with extreme outliers
+\end{itemize}
+
+\subsection{Generated dataset}
+To generate datasets, we fix the number of items to 100 and change others parameters accordingly.
+We define the knapsack capacity according to the dataset :
+$$
+Capacity = 0.5 * \sum_{i=1}^{n} w_i
+$$
+with $n$ the number of items and $w_i$ the weight of each item $i$
+
+For the generated test, you will find in the attached files all the generated test that we treated. 
+\textbf{However}, we only analyse the combination that do not repeat the behavior of tests coming from benchmarks.
+\begin{itemize}
+\footnotesize
+	\item gs1 : Distribution(values, weights) = (normal : low variance, normal : high variance),
+	%\item gs1\_nn2 : Distribution(values, weights) = (normal, normal), same parameters
+	\item gs2 : Distribution(values, weights) = (uniform, uniform), both huge interval,
+	%\item gs2\_uu2 : Distribution(values, weights) = (uniform, uniform), small interval
+	%\item gs3\_un1 : Distribution(values, weights) = (uniform : huge interval, normal : low standard deviation)
+	\item gs3 : Distribution(values, weights) = (uniform : huge interval, normal : high variance)
+	%\item gs4\_un1 : Distribution(values, weights) = (uniform : small interval , normal : low standard deviation)
+	\item gs4 : Distribution(values, weights) = (uniform : small interval , normal : high variance)
+	\item gs5 : Distribution(values, weights) = (normal : low variance, uniform : huge interval)
+	%\item gs5\_nu2 : Distribution(values, weights) = (normal : low standard deviation, uniform : small interval)
+	\item gs6 : Distribution(values, weights) = (normal: high variance, uniform : huge interval)
+	%\item gs6\_nu2 : Distribution(values, weights) = (normal: high standard deviation, uniform : small interval)
+\end{itemize}
+
+Before moving forward with the analysis, we would like to explain some of our choices.
+\subsection{Explanation of choices}
+\subsubsection{Branch and Bound implementation}
+While implementing the branch-and-bound algorithm, we compared two traversal strategies: breadth-first search (BFS) and depth-first search (DFS). 
+Although both methods explore the same solution space, they do so in fundamentally different ways, which strongly affects performance.
+
+BFS processes all nodes level by level.
+This guarantees a systematic exploration but comes with a significant drawback: it must keep every node of the current frontier in memory. 
+As the number of items grows or the distributions become more varied, the size can explode, leading to high memory consumption and slower execution due to the overhead of managing large queues.
+Unlike it, DFS dives deep along a single branch before backtracking. 
+This behavior dramatically limits the number of active nodes stored at any given time.
+
+Moreover, branch-and-bound often benefits from early discovery of good (or optimal) solution, which tighten the bound and allow more aggressive pruning. It allows DFS to quickly reduce the search space. 
+As a result, under our experimental conditions (both small and large item sets, tested with normal and uniform distributions), DFS consistently outperformed BFS, running faster while using far less memory.
+
+We observed the same behavior when using a priority-queue variant, so we chose to retain the DFS approach in that setting as well
+
+\subsubsection{Tuning ACO}
+To tune the hyper-parameters of ACO, we experimented with several configurations and observed how each parameter impacted convergence, solution quality, and execution time. Our goal was to strike a balance between exploration, exploitation, and computational efficiency.
+
+We quickly noticed that the number of ants had a significant influence on runtime: since each ant constructs a full solution at every iteration, increasing the colony size leads to a near-linear growth in execution time. 
+To prevent this cost from exploding, we deliberately limited the colony to about 20 ants. 
+This value provided enough diversity in the search process while keeping the computational load manageable.
+
+Similarly, we selected the number of iterations by monitoring when the algorithm consistently converged.
+In most cases, the best solutions emerged early, and additional iterations produced only marginal improvements. 
+Using around 30 iterations allowed us to maintain good solution quality.
+
+However, when the number of items becomes large, the algorithm still tends to get trapped in local optima due to the sheer size of the search tree.
+
+The parameters $\alpha$ and $\beta$, which control the weight of pheromone trails and heuristic information respectively, also required careful adjustment. 
+Setting $\alpha$ lower than $\beta$ proved particularly effective: with $\alpha = 1$ and $\beta = 2$, ants relied more heavily on the heuristic (value-to-weight ratio) while still considering accumulated pheromones. 
+This configuration helped the algorithm converge toward high-quality solutions more quickly, avoiding the slow or premature convergence observed when pheromone influence was too strong.
+
+Finally, the evaporation rate (around 0.2) ensured that old pheromone information gradually faded, preventing stagnation while allowing newly discovered good solutions to guide the search. Lower values made the search too rigid, whereas higher ones caused excessive volatility, and too quick convergence.
+
+\section{Results and Analysis}
+The fractional knapsack upper bound the 0/1 knapsack as it is a relaxed version.
+On fractional knapsack, we only use the GRF algorithm as it is optimal in complexity (time) and quality.
+However, because all other algorithms are based on 0/1 knapsack, in our analysis we do not take into account the GRF as it does not work on the same type of problem anymore.
+
+Moreover, in most cases the BF algorithm is not used. 
+It needs to check all combination ($2^{nbItems}$ of them), for an instance as low as 20 items we have to check more than 1 million combination. 
+It is not usable in practice, it is only useful for very small case to check if an heuristic is good enough.
+Therefore, we will also ignore BF in most analysis.
+
+To begin with, we analyse the complexity of each algorithm, then we compare them on benchmark and tests.
+
+\subsection{Complexity analysis of all algorithms}
+\subsubsection{Brute force}
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{./images/complexity\_brut-force.pdf}
+    \captionof{figure}{Evolution of time complexity according to the number of items}
+\end{center}
+
+Experimental data points coincide with the theoretical curve $\Theta(2^n)$. 
+It shows the expected exponential behavior of brute force. 
+The execution time $\sim$doubles each time we add an item.
+It becomes unusable after $\sim$20 items. 
+
+\subsubsection{Genetic programming}
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{./images/complexity\_genetic\_uniform_n.pdf}
+    \captionof{figure}{Evolution of time complexity according to the number of items}
+\end{center}
+
+This graph illustrate the time complexity of the genetic programming.
+The time grows, linearly when The most important parameter : the number of generation, increases. 
+The number of samples generated and the number of objects are fixed, that why th line is not quadratic.
+This makes the algorithm really depends on the number of generations
+
+\subsubsection{Randomized approach}
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{./images/complexity\_randomized.pdf}
+    \captionof{figure}{Evolution of time complexity according to the number of items}
+\end{center}
+
+The graph illustrates the time complexity of the random approach to the knapsack problem. 
+The execution time increases essentially linearly with the number of objects, 
+reflecting the fact that each object is visited only once. 
+This low complexity makes the algorithm very fast, even for large problem sizes.
+
+\subsubsection{Ant colony optimization}
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{./images/complexity\_ant.pdf}
+    \captionof{figure}{Evolution of time complexity according to the number of items (i: number of iterations, m: number of ants, n: number of items)}
+\end{center}
+
+The graph compares the experimental execution times of the ant colony algorithm with the theoretical complexity ($O(i \times m \times n^2)$). 
+We observe that the growth of the experimental times generally follows the expected quadratic trend, 
+validating the theoretical approximation. 
+For small problem sizes, the actual times are slightly longer than predicted, 
+due to the constant and linear implementation costs.
+
+\subsubsection{GV, GW, GR01, GRF}
+\begin{figure}[ht]
+    \centering
+    \small % for size of text, title, ... might be useless here, to check
+    \begin{subfigure}{0.7\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{./images/complexity\_greedy.pdf}
+        \caption{Time complexity for GV, GW, GR01 algorithms}
+        \label{fig:sub1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.7\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{./images/complexity\_fractional.pdf}
+        \caption{Time complexity for GRF algorithms}
+        \label{fig:sub2}
+    \end{subfigure} 
+    
+    \caption{Evolution of time complexity according to the number of items}
+    \label{fig:global}
+\end{figure}
+
+All of the above approaches have similar execution times and closely follow the theoretical growth $\Theta(n \log n)$.
+The execution time increases steadily with the number of items.
+It happens because the sorting step dominate the complexity no matter the criterion and the overhead.
+
+\subsubsection{Branch and bound : DFS, PQ}
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{images/complexity_bnb_r.pdf}
+    \captionof{figure}{Time complexity according to the number of items}
+\end{center}
+
+This graph illustrates the time complexity of branch and bound using the fractional knapsack as the bounding function. 
+The time grows much slower than $2^n$, showing a near-polynomial trend due to the effective pruning provided by the fractional knapsack bound. 
+The tight upper bound allows the algorithm to eliminate many unpromising branches early, significantly reducing the search space.
+The priority queue performs better than the queue because it always expands the node with the best bound first. 
+This strategy leads to finding high-quality solutions earlier in the search process, which then allows more aggressive pruning of remaining branches. 
+As a result, the priority queue version typically explores fewer nodes overall.
+
+\subsubsection{Branch and bound : Monte Carlo} 
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{./images/complexity\_bnbmc.pdf}
+    \captionof{figure}{Time complexity according to the number of items}
+\end{center}
+
+This graphic show the time complexity of the Monte Carlo in branch and bound approach, when the number of items grows.
+We observe that with few items, the algorithm is worse than the complexity because it needs to generate samples.
+As this selection with samples help cutting branches, its much faster with more item than the tipical branch and bound
+
+\subsubsection{Dynamic programming : BU} 
+\begin{center}
+   \includegraphics[width=0.7\columnwidth]{./images/complexity_dp-bottom-up_n.pdf}
+   \captionof{figure}{Evolution of time complexity according to the number of items (distribution: uniform, weights between 1 and 30, values between 1 and 20, average over 200 tests, capacity: 200)}
+\end{center}
+
+This graph illustrates the time complexity evolution of the bottom-up dynamic programming approach for the 0/1 knapsack problem according to the number of items. 
+The time complexity shows clear polynomial growth, specifically $O(n \cdot W)$ where n is the number of items and W is the capacity. 
+This results in linear scaling with respect to the number of items, as visible in the graph's trend line. making it consistently predictable but potentially memory-intensive for larger capacities/number of items.
+
+\subsubsection{Dynamic Programming : TD with alpha} 
+\begin{center}
+    \includegraphics[width=0.7\columnwidth]{./images/complexity\_dp-top-down\_alpha.pdf}
+    \captionof{figure}{Dynamic Programming Top-Down (mean complexity : $O(\alpha \times nC)$) : $\alpha$ as a function of capacity (distribution: uniform, weight between 1 and 200, values between 1 and 100, capacity between 1 and 200, average over 10 tests)}
+\end{center}
+
+Top-Down formula for recursion :
+$$
+\resizebox{\columnwidth}{!}{$
+F(i, W) =
+\begin{cases}
+0 							& \text{if } i=n \text{ or } W=0 \quad (1) \\
+F(i+1, W)						 & \text{if } w_i > W \quad (2) \\
+\max(F(i+1, W), v_i + F(i+1, W - w_i)) & \text{if } w_i \le W \quad (3)
+\end{cases}
+$}
+$$
+
+\underline{Interpretation :} Let's represent the recursive calls as a tree: (1) a leaf, (2) a node with one branch, and (3) a node with two branches. 
+In the worst case, we always call (3) and end with (1): we generate the largest possible tree.
+So $\alpha$ represents the percentage of the tree that needed to be generated to solve the problem compared to the largest possible tree.
+We observe that as the knapsack's capacity increases (with all other parameters fixed), $\alpha$ becomes larger. 
+This is explained by the fact that the larger the capacity, the greater the chance of encountering case (3), because many more objects can enter the knapsack. 
+Since $\alpha$ is a proportion, the peak that appears at the beginning of the graph is a fixed cost. 
+Conclusion: the larger the knapsack's capacity, the larger $\alpha$ becomes, and the slower the algorithm.
+
+\subsubsection{Dynamic Programming : TD \& BU}
+ \begin{center}
+    \includegraphics[width=0.7\columnwidth]{./images/complexity_dp-bottom-up-top-down.pdf}
+    \captionof{figure}{Time complexity according to the number of items}
+\end{center}
+
+\underline{Explanation for Top Down Exceeding the Complexity Line:}
+The theoretical complexity $O(n \times C)$ assumes constant-time operations per state. 
+However, Top Down's actual runtime includes significant overhead per recursive call: hash table lookups for memoization and function call stack management.
+For smaller $n$ (up to 50), this overhead is still negligible relative to the computation, so the time stays under the $O(n \times C)$ trend. 
+For larger $n$ (up to 100), the overhead compounds with the growing state space, causing the measured time to visibly exceed the theoretical bound. 
+This effect is amplified by the increasing capacity, which maximizes $\alpha$ and forces the algorithm to to execute its overhead operations more often per total computation.
+
+
+Note that in the case of FPTAS it mainly does a scale up (linear) and then calls the TD algorithm which is O(n×C).
+Therefore, FPTAS is dominated by TD and the overhead is negligible.
+ Thus, we do not bother with its complexity.
+
+\subsection{Algorithm comparison on tests and benchmarks}
+All results presented here are empirical, tied to Pareto frontier observations across multiple benchmarks and distributions. 
+They do not claim general validity, but instead reflect the behavior of each algorithm under the specific conditions tested.
+
+Note that, in all analysis we do not details for FPTAS as it's core it depends on TD and do adjustments. 
+So, the execution time will generally be shorter than TD and the solution quality up to some rounding (because of scaling in the algorithm) will be around the one of DP.
+
+Moreover, all the algorithms are not studied for each instances, as some time we deemed some of them not interesting enough.
+\subsubsection{Pisinger}
+\begin{figure}[ht]
+    \centering
+    \small % for size of text, title, ... might be useless here, to check
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/set1_100_test.pdf}
+        \caption{Trade-offs on ps1\_100}
+        \label{fig:sub1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/set1_500_test.pdf}
+        \caption{Trade-offs on ps1\_500}
+        \label{fig:sub2}
+    \end{subfigure}
+
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/set2_100_test.pdf}
+        \caption{Trade-offs on ps2\_100}
+        \label{fig:sub3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/set2_500_test.pdf}
+        \caption{Trade-offs on ps2\_500}
+        \label{fig:sub4}
+    \end{subfigure}
+    
+     \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/set3_100_test.pdf}
+        \caption{Trade-offs on ps3\_100}
+        \label{fig:sub5}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/set3_500_test.pdf}
+        \caption{Trade-offs on ps3\_500}
+        \label{fig:sub6}
+    \end{subfigure}
+    
+    \caption{Pareto frontier on 6 Pisinger benchmarks}
+    \label{fig:global}
+\end{figure}
+
+\paragraph{GV, GV, GR01 :} 
+From ps1\_100 to ps1\_500 : 
+All of their time gap gets smaller because the items are unevenly distributed, so there are no better criterion to make sorting easier.
+For quality :
+GV stays similar because it still clutter the knapsack with a valuable yet too heavy item.
+GW worsens due to focusing only on light items, it ignores value maximization.
+GR01 improves as it balances value and weight better.
+
+From ps2\_100 to ps2\_500 : 
+It's still an heterogenous distribution, so the time gap gets smaller for the same reason mentioned earlier.
+For quality :
+GV gets worse as it probably picked an outlier and stopped early.
+GW gets better as it avoids the weights heavy outlier, so it picks better lighter items.
+GR01 improves for the same reason mentioned earlier, it is not sensitive to the outlier here because of the ratio.
+
+From ps3\_100 to ps3\_500 :
+GV time gap and value gap worsen, because the items are highly correlated by picking the most valuable one, it also picks the heaviest one.
+GW stays close to optimal as it takes better into consideration the capacity and accumulate less heavy yet valuable items.
+GR01 value gap does not change, but it gets slower as all ratio are around 1 and sorting is harder.
+
+\paragraph{GP:} 
+In all benchmarks, the value gap stays between 0\% to 5\% because in GP we optimize fitness thus the solution quality. 
+So we are not affected by instance characteristics.
+For time gap, the GP complexity depends on the number of generation we allow. 
+As it is fixed, we are not affected by scaling whereas the reference (GRF) takes more time. 
+Therefore, the time gap get's smaller.
+
+\paragraph{MC \& RA :} 
+In all test, 
+For MC, the value gap stays the same. 
+It happens because of the closeness within values and within weights, so the impact of random choices is lessened and is negligible on quality.
+For RA, the value gap worsens as when scaling the chance to take a bad solution increase.
+
+\paragraph{ACO:} 
+In all test, the time gap increase because pheromone updates scale poorly.
+
+\underline{From ps1\_100 to ps1\_500} : 
+The solution quality stays optimal, the ants prioritize the favorable outlier. 
+\underline{From ps2\_100 to ps2\_500} : 
+The solution quality get's worse because it picks on the unfavorable outlier and miss balanced combination.
+\underline{From ps3\_100 to ps3\_500} : 
+The solution quality slightly worsens, but it's negligible.
+
+\paragraph{DFS vs PQ:} 
+In all test, both gives an optimal solution.
+Their runtime is relatively high because of deep exploration as a basis. 
+However, thanks to pruning, scaling does not affect either of them.
+\underline{On ps1\_100 \& ps1\_500}: heterogeneity plays in favor of the guided search from PQ.
+\underline{On ps2\_100 \& ps2\_500}: extreme items create sharp decision boundaries and the pruning is agressive.
+\underline{On ps3\_100 \& ps3\_500}: the correlation gives a little advantage to PQ over DFS.
+
+\paragraph{TD vs BU:}
+On all test, they give the optimal solution. 
+But, recursive calls scale badly, so TD is exact but slow with an extremely high time gap.
+Whereas, BU scales better and is faster than TD.
+
+\subsubsection{OR-library}
+Note that because the optimal value comes from GRF (that does not deal with 0/1 knapsack), when you see that most algorithms have all a value gap of x\% and are "close" to optimal, their solution is actually optimal if we had taken a reference that deals with 0/1 instead of fractional.
+\begin{figure}[ht]
+    \centering
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/test1_constraint3.pdf}
+        \caption{Trade-offs on os1\_c1}
+        \label{fig:sub1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/test1_constraint10.pdf}
+        \caption{Trade-offs on os1\_c2}
+        \label{fig:sub2}
+    \end{subfigure}
+
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/test3_constraint3.pdf}
+        \caption{Trade-offs on os2\_c1}
+        \label{fig:sub3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/test3_constraint8.pdf}
+        \caption{Trade-offs on os2\_c2}
+        \label{fig:sub4}
+    \end{subfigure}
+    
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/test6_constraint1.pdf}
+        \caption{Trade-offs on os3\_c1}
+        \label{fig:sub5}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/test6_constraint2.pdf}
+        \caption{Trade-offs on os3\_c2}
+        \label{fig:sub6}
+    \end{subfigure}
+    
+    \caption{Pareto frontier on 6 OR-Library benchmarks}
+    \label{fig:global}
+\end{figure}
+
+\paragraph{GV, GW, GR01 :} 
+In all benchmark the 3 heuristics are fast.
+As we are still way under 0.1 ms after applying the highest time gap, we do not analyse it and focus on quality only.
+
+\underline{On os1\_c1} :
+GV is bad as the capacity is low and there are high valued items. Thus, the bag fills up early.
+GW is acceptable because all weights are relatively close, so taking the lighter one has low danger.
+GR01 is fine as the value-to-weight ratio comply better with capacity.
+
+\underline{On os1\_c2} :
+All 3 algorithms are under the 5\% quality lost, it seems that no criterion is better than another.
+
+\underline{On os2\_c1} :
+GV is fairly good in term of quality. 
+Because the items are mostly light ones, we can add up many items before cluttering the bag.
+GW is really close to optimal, its strategy is to focus on the lighter items and most of them are like this, so it's close to maximizing value.
+GR01 behave exactly like GW either in time or quality, it happens because in ratio if we don't look at the value part, taking the highest ratio is actually taking the lightest item.
+
+\underline{On os2\_c2} :
+Relatively speaking, all 3 approaches are under the 8\% value gap so they're good, but unlike the previous test GW and GR01 performs worse than GV.
+It happens because GV benefits from the highly valuable items whereas GW and GR01 are more conservative and don't take it.
+
+\underline{On os3\_c1} :
+GV is slightly better than GW and GR01 dominates them. 
+Here the 0-valued weights play in their favor.
+For GV it allows taking more items without cluttering the bag.
+For GW, it's like a freebies and the 0-valued weights are always taken first.
+For GR01, as we smooth 0 to $1e^{-8}$ the ratio skyrocket and those items become obvious choices.
+
+\underline{On os3\_c2} :
+GV is okay, it fills up quickly because of outliers.
+GW is really bad, the items with a weight of 0 are worthless yet taken first, so it ignore the value maximization goal.
+GR01 is fine, the ratio prevents the effect of heterogeneity and outliers.
+
+\paragraph{GP:} 
+The number of items of each instances is fairly low. 
+Thus, GP is "slow" compared to the reference (GRF) and the time gap is always high.
+We focus on value gap.
+\underline{On os1\_c1, os1\_c2, os2\_c1 \& os2\_c2:} GP is not sensitive to the instance specificity and the shift in cost is reasonable. 
+\underline{On os3\_c1 \& os3\_c2:} the quality cost is at 4\%, the fitness is not affected by outliers.
+
+\paragraph{MC \& RA :} 
+For MC, as there's not a lot of items we cover most of them when generating samples and we get a solution fairly close to optimal in a reasonable time. So, it's on the Pareto frontier for all test.
+For RA, it's consistently bad as its cost goes from 14\% to 30\% from test to test. Yet, there are so few items that it generally appears on the Pareto frontier. So, here randomly guessing is not extremely bad.
+
+\paragraph{TD vs BU:}
+Both generally output an optimal or close to optimal solution.
+We focus on time gap.
+\underline{On os1\_c1, os1\_c2 :} Because there are few items, when state overlap happens the memorization avoid to recompute identical subproblems, so it's faster than BU.
+\underline{On os2\_c1, os2\_c2 :} The relatively small weights allows for a compact table where BU excel, so it's faster than TD.
+\underline{On os3\_c1, os3\_c2 :} The 0-valued items require special handling in TD whereas BU process it naturally, so it's faster than TD.
+
+\subsubsection{Generated dataset}
+\begin{figure}[ht]
+    \centering
+    \footnotesize
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/100_0.5_normal_100_2_normal_100_10.pdf}
+        \caption{Trade-offs on gs1}
+        \label{fig:sub1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/100_0.5_uniform_10_1000_uniform_10_1000.pdf}
+        \caption{Trade-offs on gs2}
+        \label{fig:sub2}
+    \end{subfigure}
+     \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/100_0.5_uniform_10_1000_normal_100_10.pdf}
+        \caption{Trade-offs on gs3}        
+        \label{fig:sub3}
+    \end{subfigure}  
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/100_0.5_uniform_100_200_normal_100_10.pdf}
+        \caption{Trade-offs on gs4}
+        \label{fig:sub4}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/100_0.5_normal_100_2_uniform_10_1000.pdf}
+        \caption{Trade-offs on gs5}
+        \label{fig:sub5}
+    \end{subfigure}
+   \hfill
+   \begin{subfigure}{0.495\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/100_0.5_normal_100_10_uniform_10_1000.pdf}
+        \caption{Trade-offs on gs6}
+        \label{fig:sub6}
+    \end{subfigure}
+    
+    \caption{Pareto frontier on 6 generated dataset}
+    \label{fig:global}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\paragraph{GV, GW, GR01 :} 
+On almost all generated set, except gs4 for GR01 they are faster than the reference (GRF), so their time gap is negative.
+It happens because in the overhead of GRF, computing a ratio as a criterion takes more time than directly taking value or weight.
+We only focus on value gap.
+
+\underline{On gs1} :
+GV is really good with a value gap of less than 0.25\%, the values are close and the weight spread out. 
+Thus, it's less probable here to take valuable heavy items that will clutter the bag.
+GW is quite bad, the weights are so spread out that by taking mainly the light item, it does not maximize the value.
+GR01 is good, but expected because doing the value-to-weight ratio gets rid of the effect of variance discrepancy between values and weights.
+
+\underline{On gs2} :
+GV is better than GW here, but that is mainly because of the random uniform generation. 
+Like both come from the same distribution with the same parameter yes, but they are independently drawn so there are no correlation. 
+GV is thus better because it optimize the goal of maximizing value where GW try to respect the capacity constraint and take cheap items.
+GR01 is better than both because there are no specificity that would advantage GV or GW.
+
+\underline{gs3 vs gs4} :
+We generated the sets with heavy weights and evenly spaced values.
+Therefore, we are in the situation where GV pick a valuable heavy item and GW shines because the light items are not worthless.
+GR01 is still better than both because the ratio gets rid of our traps.
+But, going from gs3 to gs4 we see that all 3 value gap gets way lower.
+So, we can say that close values are better for each heuristics.
+For GV, the most valuable is not so far than any other. So the strategy is a bit useless but still effective enough to go from 23\% of cost to only 7.5\%.
+For GW it is not affected because it doesn't care about value.
+For GR01, there are more high ratio available so it performs better.
+
+\underline{On gs5} :
+We have lots of valuable light items.
+It favors GV which is near optimal and increase the amount of high ratio for GR01.
+But, for GW, it's bad like really bad. 
+It's cost is around 34\% because of its main weakness which is focusing on worthless light items.
+
+\underline{On gs6} :
+We have the same problem as in gs5, GW focus on worthless items so it's bad.
+GV doesn't seem to be affected with the higher variance as we sort the items before picking them.
+GR01 would probably gets better but it is already optimal for this instance.
+
+\paragraph{GP:}
+Looking at all the graphics, we can see that the genetic algorithm is relatively fast, and its execution time does not strongly depend on the number of objects or their distribution.  
+The theoretical complexity is $O(g \times n \times i)$, but in our case both the number of dimensions and the initial population size are fixed. 
+As a result, the runtime depends mainly on $n$, giving it linear complexity.  
+
+However, the quality of the solutions is often lower compared to exact or more refined heuristic methods.
+ The \textit{value gap} (difference between the obtained solution and the optimal one) tends to be larger. 
+ This is due to the stochastic nature of the algorithm: random parent generation, crossover, mutation, and reproduction with certain probabilities. 
+ Such randomness can lead to suboptimal solutions, a phenomenon also observed in purely random approaches.  
+
+\paragraph{RA:}
+The random approach behaves similarly but in an even more extreme way. 
+Its execution time is very low because it simply selects items randomly until the knapsack is full, giving it a complexity of $O(n)$.  
+
+The downside is that randomness often leads to poor choices, such as selecting heavy items with mediocre value.
+This quickly fills the knapsack and wastes capacity that could have been used for better items. Unlike genetic programming, which can "repair" a solution by discarding poor choices and replacing them with better ones, the random approach does not correct itself. 
+Subsequently, its \textit{value gap} is usually the highest.  
+
+This weakness becomes more pronounced when weights and values are drawn from a wide uniform distribution.
+ In such cases, the probability of selecting a heavy, low-value item increases, further reducing performance.
+ When distributions are narrower, the impact of randomness is less severe because items are more similar in weight and value.  
+
+\paragraph{MC:}
+The MC method is a probabilistic variant of the classical branch and bound. 
+At each node, it decides which child to explore based on the best solution found among randomly generated samples. 
+In practice, this often means exploring only one of the two subtrees, limiting the ability to compare or adjust choices.  
+
+This randomness can introduce errors: if a sample highlights a solution that includes a heavy but low-value item, the algorithm may prioritize it over lighter or more valuable alternatives. 
+As a result, the overall solution quality decreases. 
+The effectiveness of Monte Carlo therefore depends heavily on the statistical quality of the samples and the underlying data distribution.  
+
+\paragraph{ACO, TD, DFS:}
+The DFS struggles when many high-value, low-weight items exist because these optimal items might be deep in the search tree. 
+Without prioritization, DFS wastes time exploring mediocre branches before reaching the promising ones.
+
+TD suffers when distributions force exploration of most states.
+With values and weights spread across wide ranges, nearly all combinations become possible, so TD ends up computing almost the full table anyway while paying the overhead of hash lookups and recursion.
+
+ACO performs well with normally distributed values and uniform weights. 
+The normal distribution creates a gradient of quality that pheromones can follow, while uniform weights ensure diverse combinations for exploration. 
+This allows quick convergence toward good solutions. 
+In such cases, ACO often outperforms TD because it exploits gradients while maintaining exploration diversity.
+
+\section{Discussion}
+After analyzing this variety of algorithms on such different instances we can only think about the amount of 0/1 knapsack-like problem there are in real life and how according to it's nature we have to be careful on what approach to choose. Talking about that, we propose to use fractional knapsack to resolve a real life problem with it : resource allocation.
+
+\subsection{Real life problem}
+A hospital receive 500 doses for cancer treatments.
+Lots of patients at different stage of cancer could benefits from this.
+Each patient needs an amount of doses for the treatment to be effective.
+According to a patient condition, we define the expected benefit as a score of how better they could get if they receive the treatment.
+
+Decide how to distribute the available doses to maximize the overall benefits ?
+\begin{table}[ht]
+\centering
+\small % for police size
+\begin{tabular}{ccc}
+\toprule
+Patient & Required doses & Expected benefit \\
+\midrule
+A & 110 & 180 \\
+B & 95  & 130 \\
+C & 76  & 210 \\
+D & 88  & 140 \\
+E & 19  & 150 \\
+F & 61  & 130 \\
+G & 42  & 200 \\
+H & 99  & 170 \\
+I & 72  & 115 \\
+J & 29  & 140 \\
+K & 85  & 175 \\
+L & 31  & 160 \\
+M & 91  & 145 \\
+\bottomrule
+\end{tabular}
+\label{tab:knapsack}
+\end{table}
+
+\subsubsection{Motivation}
+In front of this problem a human would naturally do something assimilated to a greedy approach. 
+According to one's sensitivity, you could lean towards giving doses to as much patient as possible. 
+So you would give the doses by order of increasing requirements.
+
+Or, maybe you want to maximize the benefits and give the doses by order of decreasing expected benefits.
+You can even think of a weird strategy where you give the same amount of doses to each patient like $\frac{TotalNumberOfDoses}{NumberOfPatient}$ and so'on.
+
+Like for this problem, for someone that does not know the knapsack approach there are so many ways to solve it. 
+But mainly, there is human bias.
+When testing it on a common person, the first questions usually are if the patient are young, old, with a family ? Can we still take care of them later ? Does the expected benefits always match the real outcome ? ...
+
+\subsubsection{Our solution with knapsack}
+In front of such problem, we can use a GRF algorithm as  the patient would be happier to partially get his treatment instead of not getting it at all.
+To do so, we need to translate the problem into knapsack vocabulary.
+
+Here, we can consider the expected benefits as values that we want to maximize. 
+Then, the number of required doses to heal someone is like a weight. 
+The number of available doses is similar to the capacity of a knapsack.
+
+Possible answer : we create a new metrics of benefits per dose, which would be the ratio between expected benefit over the required doses.
+
+After processing the problem, you should distribute to :
+\begin{itemize}
+	\item patient B : 130 doses;
+	\item patient D : 140 doses;
+	\item patient I : 85 instead of 115 doses;
+	\item patient M : 145 doses
+\end{itemize}
+By doing so, your overall medical benefits is : 327.22
+
+\subsection{Limits}
+There are lots of limits in our study.
+ We only consider knapsack with 1 constraint when there are far more interesting problem with multiple constraint.
+ For the Pareto frontier, we only go over the time gap and the value gap, but we could also add a capacity gap (to outline the capacity left in the bag) and so'on. 
+ For some algorithms we fix arbitrarily the hyper parameters, it is possible that with some tuning our findings would have been different.
+ There are others algorithms we do not cover, even thought they might be interesting, such as simulated annealing and meet-in-the-middle.
+ 
+ \section{Conclusion and Future Work}
+We found out that the knapsack problem, which seems as simple as "how do i put things in my bag" is actually really difficult. It is simple to understand, yet the variety of problems that can be modeled with it is mesmerizing, we have portfolio selection, priority order in emergency service ... 
+
+What makes it even more challenging is the sensitivity of each algorithm to the underlying data distribution. 
+It shows us that in real life, if we want to use a knapsack modelization we have to be really careful about the layout of the data, otherwise we might end up using an approach that is not suited.
+
+With more time, we think that knapsack with multi constraint could be more interesting. 
+Or even better, we might consider a knapsack where the constraints evolve over time. 
+For instance, in our modeling of cancer patients, we could make the scenario more realistic by comparing expected benefits with actual outcomes as time progresses. 
+If, for any reason, a patient does not improve as much as predicted, our earlier decisions are challenged, and we must adapt accordingly.
+
+
+\bibliographystyle{icml2025}
+\bibliography{report}
+
+\end{document}
